@@ -8,17 +8,28 @@ Um glóbulo de energia numa nebulosa, que muda de cor com o que sente e responde
 - `public/script.js`: glóbulo e nebulosa em WebGL, conversa, botão "esquecer-me".
 - `public/audio.js`: trilha gerada no navegador (Web Audio), uma peça por sentimento.
 - `public/falas.json`: banco de falas (temas, gatilhos, camadas estranho / conhecido / íntimo, cuidado).
-- `public/falas.js`: motor que entende o tema e escolhe a fala. Guarda no navegador só temas, humor e intimidade, nunca o texto digitado.
+- `public/falas.js`: checagem de cuidado, intimidade e humor. Guarda no navegador só temas, humor e intimidade, nunca o texto digitado.
+- `src/index.js`: Worker com `POST /api/falar`. Manda as últimas 12 falas à IA da Cloudflare (Workers AI, modelo Gemma 4 26B A4B) e devolve `{ fala, sentimento }`.
+- `src/personagem.txt`: o prompt do Artífice. Edite este arquivo para mudar o jeito dele falar.
 
-Sem banco de dados e sem login: tudo é estático.
+## Privacidade
+
+O que a pessoa digita é enviado à IA da Cloudflare para gerar a pergunta, mas **o site não guarda esse texto**: não há banco de dados nem registro das conversas. O histórico vive só na memória da aba e some ao fechar ou ao clicar em "esquecer-me". No navegador ficam apenas temas, humor e intimidade. A página avisa: "o que você diz é lido por uma IA".
+
+Sem login.
 
 ## Rodar localmente
 
 ```
-node .claude/serve.mjs
+npx wrangler dev --port 5173
 ```
 
-Abre em http://localhost:5173.
+Abre em http://localhost:5173. A IA roda na conta da Cloudflare mesmo em desenvolvimento (precisa de `wrangler login`). Para ver só o visual, sem a IA: `node .claude/serve.mjs`.
+
+## Limites
+
+- Até 15 pedidos por minuto por visitante e 280 caracteres por fala.
+- Se a IA falhar, demorar mais de 10 s ou a cota grátis do dia acabar, o Artífice diz: "Cansei. Volta mais tarde?"
 
 ## Publicar
 
@@ -30,4 +41,4 @@ npx wrangler deploy
 
 ## Cuidado
 
-Falas com sinal de risco de suicídio não recebem enigma: o Artífice mostra o CVV (188), o 192 e o cvv.org.br.
+Falas com sinal de risco de suicídio não recebem enigma: o Artífice mostra o CVV (188), o 192 e o cvv.org.br. A checagem por gatilhos (`public/falas.json`, seção `cuidado`) roda no navegador antes de qualquer envio e de novo no Worker. Se a IA perceber risco que os gatilhos não pegaram, o Worker devolve o mesmo aviso.

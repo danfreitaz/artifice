@@ -231,6 +231,7 @@
     // fraca ≈ 0,5× · normal ≈ 1,2× · agitada ≈ 2,9×
     fluxo += dt * (0.25 + 2.2 * estado.agit) * (reduzMovimento ? 0.25 : 1);
     estado.pulso *= Math.exp(-dt * 1.6);
+    if (estado.esperando) estado.pulso = Math.max(estado.pulso, 0.22 + 0.12 * Math.sin(tempo * 3.2));
     estado.prox += (estado.proximidade - estado.prox) * (1 - Math.exp(-dt * 0.15));
 
     mouse.sx += (mouse.x - mouse.sx) * (1 - Math.exp(-dt * 1.2));
@@ -296,34 +297,90 @@
     el.addEventListener("animationend", () => el.remove());
   }
 
-  campo.addEventListener("input", () => (botao.disabled = !campo.value.trim()));
+  campo.addEventListener("input", () => (botao.disabled = esperando || !campo.value.trim()));
   campo.addEventListener("keydown", (e) => {
     if (e.key.length === 1 || e.key === "Backspace") window.Som?.tecla();
   });
   botao.disabled = true;
 
-  form.addEventListener("submit", (e) => {
+  // histórico só na memória desta aba; "esquecer-me" também o apaga
+  let historico = [];
+  let esperando = false;
+  const CANSADO = "Cansei. Volta mais tarde?";
+  const ESPERA_MAX = 10000;
+
+  async function perguntarIA() {
+    const ctrl = new AbortController();
+    const relogio = setTimeout(() => ctrl.abort(), ESPERA_MAX);
+    try {
+      const r = await fetch("/api/falar", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ mensagens: historico.slice(-12), camada: window.Motor.camada() }),
+        signal: ctrl.signal,
+      });
+      if (!r.ok) throw new Error(`api ${r.status}`);
+      const d = await r.json();
+      if (typeof d.fala !== "string" || !d.fala.trim()) throw new Error("vazia");
+      return d;
+    } finally {
+      clearTimeout(relogio);
+    }
+  }
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const texto = campo.value.trim();
-    if (!texto) return;
+    if (!texto || esperando) return;
     campo.value = "";
     botao.disabled = true;
 
     eco(texto);
     window.Som?.dizer();
+    const chegou = new Promise((ok) => setTimeout(ok, 750));
 
-    // resposta imediata; sem histórico, a nova fala substitui a anterior
-    const r = window.Motor.responder(texto);
-    const cuidado = r.tipo === "cuidado";
-    falar(r.texto, cuidado);
+    // cuidado primeiro, sem passar pela IA
+    const c = window.Motor.cuidado(texto);
+    if (c) {
+      await chegou;
+      falar(c.texto, true);
+      estado.pulso = 0.2;
+      sentir(c.sentimento);
+      return;
+    }
 
-    // quando a fala chega ao glóbulo, ele a absorve e muda de sentimento
-    setTimeout(() => {
-      estado.pulso = cuidado ? 0.2 : 1;
-      sentir(r.sentimento);
-      if (!cuidado) window.Som?.absorver();
-      estado.proximidade = window.Motor.proximidade();
-    }, 750);
+    esperando = true;
+    estado.esperando = true;
+    historico.push({ papel: "pessoa", texto });
+    resposta.classList.add("some");
+
+    let r;
+    try {
+      [r] = await Promise.all([perguntarIA(), chegou.then(() => window.Som?.absorver())]);
+    } catch (erro) {
+      console.warn("Artífice sem resposta:", erro.message);
+      historico.pop();
+      r = { fala: CANSADO, sentimento: "latente", falhou: true };
+    }
+    esperando = false;
+    estado.esperando = false;
+    botao.disabled = !campo.value.trim();
+
+    if (r.cuidado) {
+      historico.pop();
+      falar(r.fala, true);
+      estado.pulso = 0.2;
+      sentir("latente");
+      return;
+    }
+    if (!r.falhou) {
+      historico.push({ papel: "artifice", texto: r.fala });
+      window.Motor.registrar(texto, r.sentimento);
+    }
+    falar(r.fala);
+    estado.pulso = 1;
+    sentir(r.sentimento);
+    estado.proximidade = window.Motor.proximidade();
   });
 
   sentir(window.Motor.humorInicial());
@@ -346,6 +403,7 @@
     }
     clearTimeout(confirmando);
     confirmando = 0;
+    historico = [];
     const r = window.Motor.esquecer();
     falar(r.texto);
     sentir(r.sentimento || "latente");

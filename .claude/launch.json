@@ -3,6 +3,12 @@
   "configurations": [
     {
       "name": "artifice",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["wrangler", "dev", "--port", "5173"],
+      "port": 5173
+    },
+    {
+      "name": "artifice-visual",
       "runtimeExecutable": "node",
       "runtimeArgs": [".claude/serve.mjs"],
       "port": 5173

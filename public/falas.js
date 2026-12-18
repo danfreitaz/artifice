@@ -203,6 +203,29 @@
     return { tipo: "fala", texto: saida.texto, sentimento: saida.sentimento, tema: grupo.id, camada: cam };
   }
 
+  // ---------- Com a IA ----------
+  // Cuidado sempre antes de qualquer envio.
+  function cuidado(bruto) {
+    if (!banco || !temCuidado(norm(bruto))) return null;
+    return { tipo: "cuidado", texto: banco.cuidado.texto, sentimento: banco.cuidado.sentimento || "latente" };
+  }
+
+  // A IA responde; aqui só se registra o tema (para a intimidade) e o humor.
+  function registrar(bruto, sentimento) {
+    if (banco) {
+      const grupo = entender(norm(bruto));
+      const vezes = (mem.temas[grupo.id] || 0) + 1;
+      if (grupo.id !== "fuga") mem.temas[grupo.id] = vezes;
+      if (grupo.id === "insulto") mem.fechadoAte = Date.now() + AJUSTES.fechadoMin * 6e4;
+      else if (!grupo.comum && grupo.id !== "fuga") {
+        somarPontos(1 + (vezes === 1 ? 2 : 0) + (bruto.length >= AJUSTES.falaLonga ? 1 : 0));
+      }
+    }
+    if (sentimento) mem.humor = { s: sentimento, t: Date.now() };
+    mem.ultima = Date.now();
+    salvar();
+  }
+
   // humor guardado: volta no mesmo sentimento, ou esfria até a latência
   function humorInicial() {
     if (!mem.humor) return "latente";
@@ -222,7 +245,7 @@
   }
 
   window.Motor = {
-    prontas, responder, esquecer, humorInicial, proximidade,
+    prontas, responder, cuidado, registrar, esquecer, humorInicial, proximidade,
     camada, temMemoria: () => !!mem.ultima,
     forcarCamada: (c) => (camadaForcada = CAMADAS.includes(c) ? c : null),
     _mem: () => mem, _ajustes: AJUSTES, _entender: (s) => banco && entender(norm(s)).id,
