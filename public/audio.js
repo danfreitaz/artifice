@@ -16,6 +16,7 @@
     efeitosPadrao: 45,  // %
     nivelMusica: 1.6,   // ganho interno da trilha
     nivelEfeitos: 1.0,  // ganho interno dos efeitos
+    efeitosAgudoMax: 2600, // Hz: acima disso os efeitos são abafados (mais grave = número menor)
     reverbMusica: 0.7,  // quanto da sala aparece
     transicao: 6,       // segundos de passagem entre sentimentos
     antecedencia: 3,    // segundos agendados à frente
@@ -549,7 +550,10 @@
       this.ctx = ctx;
       this.saida = ctx.createGain();
       this.saida.gain.value = AJUSTES.nivelEfeitos;
-      this.saida.connect(destino);
+      // efeitos mais graves: corta o brilho agudo de todos eles
+      const lp = ctx.createBiquadFilter();
+      lp.type = "lowpass"; lp.frequency.value = AJUSTES.efeitosAgudoMax; lp.Q.value = 0.4;
+      this.saida.connect(lp).connect(destino);
       this.rev = ctx.createConvolver();
       this.rev.buffer = impulso(ctx, 3.2, 3, 0.3);
       const rv = ctx.createGain(); rv.gain.value = 0.6;
@@ -569,7 +573,7 @@
       setTimeout(() => this.vozes--, dur * 1000);
       return true;
     }
-    cristal(t, f, vel, decai, pan = 0, razao = 3.5) {
+    cristal(t, f, vel, decai, pan = 0, razao = 2) {
       const ctx = this.ctx;
       const car = ctx.createOscillator(); car.frequency.value = f;
       const mod = ctx.createOscillator(); mod.frequency.value = f * razao;
@@ -594,7 +598,7 @@
       const src = ctx.createBufferSource();
       src.buffer = this.ruido;
       const bp = ctx.createBiquadFilter(); bp.type = "bandpass";
-      bp.frequency.value = [3800, 4400, 5100, 4700, 3500][Math.floor(Math.random() * 5)];
+      bp.frequency.value = [1150, 1300, 1450, 1250, 1050][Math.floor(Math.random() * 5)];
       bp.Q.value = 6;
       const g = ctx.createGain();
       g.gain.setValueAtTime(0.0001, t);
@@ -612,8 +616,8 @@
       const src = ctx.createBufferSource();
       src.buffer = this.ruido;
       const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 2.2;
-      bp.frequency.setValueAtTime(350, t);
-      bp.frequency.exponentialRampToValueAtTime(2600, t + 0.8);
+      bp.frequency.setValueAtTime(180, t);
+      bp.frequency.exponentialRampToValueAtTime(1100, t + 0.8);
       const g = ctx.createGain();
       g.gain.setValueAtTime(0.0001, t);
       g.gain.exponentialRampToValueAtTime(0.16, t + 0.45);
@@ -636,7 +640,7 @@
       o.connect(g); o.start(t); o.stop(t + 1.5);
       this.ligar(g, 0.3);
       [0, 2, 4, 7].forEach((gr, i) =>
-        this.cristal(t + 0.03 + i * 0.045, mtof(grauMidi(raizMidi + 36, escala, gr)), 0.05, 3.2, (i - 1.5) * 0.25)
+        this.cristal(t + 0.03 + i * 0.045, mtof(grauMidi(raizMidi + 24, escala, gr)), 0.05, 3.2, (i - 1.5) * 0.25)
       );
     }
     // toque no glóbulo: grave e curto, na tônica da peça, com um brilho de vidro
@@ -653,7 +657,7 @@
       g.gain.setTargetAtTime(0, t + 0.01, 0.16);
       o.connect(g); o.start(t); o.stop(t + 1);
       this.ligar(g, 0.25);
-      this.cristal(t + 0.01, mtof(grauMidi(raizMidi + 36, escala, 0)), 0.025 * forca, 1.4, 0, 2);
+      this.cristal(t + 0.01, mtof(grauMidi(raizMidi + 24, escala, 0)), 0.025 * forca, 1.4, 0, 2);
     }
     // coração: tum-tum abafado
     batida(vel = 1) {
@@ -679,7 +683,7 @@
       const t = this.ctx.currentTime;
       if (!this.vaga(1)) return;
       const gr = abrir ? [4, 7] : [7, 4];
-      gr.forEach((x, i) => this.cristal(t + i * 0.07, mtof(grauMidi(raizMidi + 36, escala, x)), 0.035, 1.2, 0.3, 2));
+      gr.forEach((x, i) => this.cristal(t + i * 0.07, mtof(grauMidi(raizMidi + 24, escala, x)), 0.035, 1.2, 0.3, 2));
     }
   }
 

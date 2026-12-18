@@ -339,23 +339,47 @@
   const CANSADO = "Cansei. Volta mais tarde?";
   const ESPERA_MAX = 10000;
 
+  // até 2 tentativas dentro dos mesmos 10 s; o limite por visitante (429) não se repete
   async function perguntarIA() {
-    const ctrl = new AbortController();
-    const relogio = setTimeout(() => ctrl.abort(), ESPERA_MAX);
-    try {
-      const r = await fetch("/api/falar", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ mensagens: historico.slice(-12), camada: window.Motor.camada() }),
-        signal: ctrl.signal,
-      });
-      if (!r.ok) throw new Error(`api ${r.status}`);
-      const d = await r.json();
-      if (typeof d.fala !== "string" || !d.fala.trim()) throw new Error("vazia");
-      return d;
-    } finally {
-      clearTimeout(relogio);
+    const fim = Date.now() + ESPERA_MAX;
+    let erro = new Error("sem tempo");
+    for (let tentativa = 0; tentativa < 2; tentativa++) {
+      const resta = fim - Date.now();
+      if (resta < 1500) break;
+      const ctrl = new AbortController();
+      const relogio = setTimeout(() => ctrl.abort(), resta);
+      try {
+        const r = await fetch("/api/falar", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ mensagens: historico.slice(-12), camada: window.Motor.camada() }),
+          signal: ctrl.signal,
+        });
+        if (r.status === 429) throw Object.assign(new Error("limite"), { final: true });
+        if (!r.ok) throw new Error(`api ${r.status}`);
+        const d = await r.json();
+        if (typeof d.fala !== "string" || !d.fala.trim()) throw new Error("vazia");
+        return d;
+      } catch (e) {
+        erro = e;
+        if (e.final || e.name === "AbortError") break;
+      } finally {
+        clearTimeout(relogio);
+      }
     }
+    throw erro;
+  }
+
+  // a primeira falha vira um pedido curto para repetir; o "Cansei" só vem se falhar de novo
+  let falhasSeguidas = 0;
+  const DE_NOVO = ["Repete?", "Hm?", "Como assim?"];
+  function semResposta(erro) {
+    console.warn("Artífice sem resposta:", erro.message);
+    falhasSeguidas++;
+    const fala = falhasSeguidas === 1 && erro.message !== "limite"
+      ? DE_NOVO[Math.floor(Math.random() * DE_NOVO.length)]
+      : CANSADO;
+    return { fala, sentimento: "latente", falhou: true };
   }
 
   form.addEventListener("submit", async (e) => {
@@ -406,10 +430,10 @@
     } else {
       try {
         [r] = await Promise.all([perguntarIA(), chegou.then(() => window.Som?.absorver())]);
+        falhasSeguidas = 0;
       } catch (erro) {
-        console.warn("Artífice sem resposta:", erro.message);
         historico.pop();
-        r = { fala: CANSADO, sentimento: "latente", falhou: true };
+        r = semResposta(erro);
       }
     }
     esperando = false;
@@ -453,10 +477,10 @@
     let r;
     try {
       [r] = await Promise.all([perguntarIA(), new Promise((ok) => setTimeout(ok, 700))]);
+      falhasSeguidas = 0;
     } catch (erro) {
-      console.warn("Artífice sem resposta:", erro.message);
       historico.pop();
-      r = { fala: CANSADO, sentimento: "latente", falhou: true };
+      r = semResposta(erro);
     }
     esperando = false;
     estado.esperando = false;

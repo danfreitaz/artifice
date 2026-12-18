@@ -117,18 +117,20 @@ async function falar(request, env) {
       chat_template_kwargs: { enable_thinking: false },
       response_format: ESQUEMA,
     });
+  // falha passageira da IA (erro, JSON quebrado ou sem fala): tenta de novo uma vez
   const perguntar = async (msgs, temperatura) => {
-    let r;
-    try {
-      r = await chamar(msgs, temperatura);
-    } catch (e) {
-      // falha passageira da IA: tenta de novo uma vez
-      console.warn("IA falhou, tentando de novo", e?.message || e);
-      r = await chamar(msgs, temperatura);
+    for (let tentativa = 0; ; tentativa++) {
+      try {
+        const r = await chamar(msgs, temperatura);
+        let s = r?.choices?.[0]?.message?.content ?? r?.response;
+        if (typeof s === "string") s = JSON.parse(s);
+        if (!s || (s.risco !== true && !(typeof s.fala === "string" && s.fala.trim()))) throw new Error("sem fala");
+        return s;
+      } catch (e) {
+        if (tentativa >= 1) throw e;
+        console.warn("IA falhou, tentando de novo:", e?.message || e);
+      }
     }
-    let s = r?.choices?.[0]?.message?.content ?? r?.response;
-    if (typeof s === "string") s = JSON.parse(s);
-    return s;
   };
   const limpar = (s) => (typeof s?.fala === "string" ? s.fala.replace(/\s+/g, " ").trim().slice(0, LIMITES.resposta) : "");
 
