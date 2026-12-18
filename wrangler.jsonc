@@ -1,0 +1,10 @@
+{
+  // O Artífice: site estático servido pela Cloudflare (sem Worker de API, sem banco)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "artifice",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,0 +1,442 @@
+/* ==========================================================
+   O Artífice — identidade visual
+   Conceito: vazio absoluto, uma consciência de luz suspensa.
+   Material da interface: vidro fumê, finíssimo, quase ausente.
+   Luz: vem do próprio glóbulo, no centro; tudo reflete ele.
+   ========================================================== */
+
+:root {
+  /* cor viva do Artífice (atualizada pelo script) */
+  --alma: 220, 228, 255;
+
+  --fundo: #020204;
+  --texto: rgba(236, 238, 245, 0.88);
+  --texto-suave: rgba(236, 238, 245, 0.42);
+  --texto-fantasma: rgba(236, 238, 245, 0.22);
+
+  --vidro: rgba(255, 255, 255, 0.035);
+  --vidro-forte: rgba(255, 255, 255, 0.06);
+  --borda: rgba(255, 255, 255, 0.09);
+  --borda-luz: rgba(255, 255, 255, 0.18);
+
+  --raio: 999px;
+  --raio-painel: 18px;
+  --sombra: 0 20px 60px -20px rgba(0, 0, 0, 0.9);
+
+  --fonte: "Inter Tight", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --suave: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.sr {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Cena ---------- */
+
+#artifice {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+}
+
+/* Se não houver WebGL, um glóbulo em CSS assume */
+.fallback-orb { display: none; }
+.sem-webgl .fallback-orb {
+  display: block;
+  position: fixed; left: 50%; top: 44%;
+  width: 26vmin; height: 26vmin;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, rgba(var(--alma), .9) 22%, rgba(var(--alma), .25) 48%, transparent 70%);
+  box-shadow: 0 0 120px 40px rgba(var(--alma), .18);
+  animation: respira 6s ease-in-out infinite;
+  transition: background 2s var(--suave), box-shadow 2s var(--suave);
+}
+@keyframes respira {
+  50% { transform: translate(-50%, -50%) scale(1.05); }
+}
+
+/* Grão finíssimo por cima de tudo, para o escuro não ficar "plástico" */
+.grain {
+  position: fixed; inset: -50%;
+  pointer-events: none;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ---------- Marca ---------- */
+
+.marca {
+  position: fixed; top: 0; left: 0; right: 0;
+  padding: max(28px, env(safe-area-inset-top)) 24px 0;
+  text-align: center;
+  pointer-events: none;
+}
+.marca h1 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.62em;
+  text-transform: uppercase;
+  color: var(--texto-fantasma);
+  padding-left: 0.62em; /* compensa o espaçamento da última letra */
+  animation: surge 3.2s 0.6s var(--suave) both;
+}
+
+/* ---------- Palco inferior ---------- */
+
+.palco {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 22px;
+  padding: 0 20px max(40px, calc(env(safe-area-inset-bottom) + 20px));
+}
+
+/* Fala do Artífice */
+.resposta {
+  margin: 0;
+  max-width: 34em;
+  min-height: 3.2em;
+  text-align: center;
+  font-size: clamp(15px, 1.15vw + 8px, 19px);
+  font-weight: 200;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--texto);
+  text-shadow: 0 0 24px rgba(var(--alma), 0.35);
+  transition: text-shadow 2s var(--suave);
+}
+.resposta .p {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(4px);
+  animation: palavra 1.1s var(--suave) forwards;
+}
+.resposta.some {
+  transition: opacity 1.2s var(--suave);
+  opacity: 0;
+}
+@keyframes palavra {
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+/* ---------- Caixa de vidro ---------- */
+
+.vidro {
+  position: relative;
+  display: flex; align-items: center;
+  width: min(560px, 100%);
+  height: 56px;
+  padding: 6px 6px 6px 26px;
+  border-radius: var(--raio);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015)),
+    var(--vidro);
+  border: 1px solid var(--borda);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.07),
+    inset 0 -1px 0 rgba(0,0,0,.4),
+    var(--sombra),
+    0 0 60px -30px rgba(var(--alma), .55);
+  transition: border-color .6s var(--suave), box-shadow 1.6s var(--suave), background .6s var(--suave);
+  animation: surge 2.4s 1.4s var(--suave) both;
+}
+/* filete de luz no topo do vidro, tingido pela alma */
+.vidro::before {
+  content: "";
+  position: absolute; left: 18%; right: 18%; top: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--alma), .55), transparent);
+  opacity: .5;
+  transition: opacity .6s var(--suave), background 2s var(--suave);
+}
+.vidro:focus-within {
+  border-color: var(--borda-luz);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)),
+    var(--vidro-forte);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.1),
+    inset 0 -1px 0 rgba(0,0,0,.4),
+    var(--sombra),
+    0 0 80px -24px rgba(var(--alma), .7);
+}
+.vidro:focus-within::before { opacity: 1; }
+
+.vidro input {
+  flex: 1; min-width: 0;
+  height: 100%;
+  background: transparent;
+  border: 0; outline: 0;
+  color: var(--texto);
+  font: inherit;
+  font-size: 16px; /* evita zoom no iOS */
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  caret-color: rgba(var(--alma), 1);
+}
+.vidro input::placeholder {
+  color: var(--texto-fantasma);
+  font-weight: 200;
+  letter-spacing: 0.08em;
+}
+
+.vidro button {
+  flex: none;
+  height: 44px; min-width: 88px;
+  padding: 0 22px;
+  border-radius: var(--raio);
+  border: 1px solid var(--borda);
+  background: rgba(255,255,255,.03);
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.28em;
+  text-transform: lowercase;
+  padding-left: calc(22px + 0.28em);
+  cursor: pointer;
+  transition: color .4s var(--suave), border-color .4s var(--suave),
+              background .4s var(--suave), box-shadow .6s var(--suave), transform .2s var(--suave);
+}
+.vidro button:hover:not(:disabled) {
+  color: var(--texto);
+  border-color: var(--borda-luz);
+  background: rgba(255,255,255,.06);
+  box-shadow: 0 0 24px -6px rgba(var(--alma), .5);
+}
+.vidro button:active:not(:disabled) { transform: scale(.96); }
+.vidro button:focus-visible {
+  outline: 1px solid rgba(var(--alma), .8);
+  outline-offset: 3px;
+}
+.vidro button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+/* ---------- Fala do usuário subindo até o glóbulo ---------- */
+
+.eco {
+  position: fixed; left: 50%;
+  max-width: min(80vw, 520px);
+  text-align: center;
+  font-weight: 200;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--texto-suave);
+  pointer-events: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transform: translate(-50%, 0);
+  animation: absorve .9s cubic-bezier(.5,0,.75,.4) forwards;
+}
+@keyframes absorve {
+  0%   { opacity: 0;  filter: blur(0); }
+  15%  { opacity: .9; }
+  100% { opacity: 0; filter: blur(8px);
+         transform: translate(-50%, var(--sobe)) scale(.35); letter-spacing: .4em; }
+}
+
+/* ---------- Entradas ---------- */
+
+@keyframes surge {
+  from { opacity: 0; transform: translateY(6px); filter: blur(4px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 600px) {
+  .marca h1 { font-size: 10px; letter-spacing: .5em; }
+  .palco { gap: 16px; padding-left: 14px; padding-right: 14px; }
+  .vidro { height: 52px; padding-left: 20px; }
+  .vidro button { min-width: 76px; padding: 0 16px; padding-left: calc(16px + .28em); }
+  .resposta { min-height: 4.8em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ---------- Som ---------- */
+
+.som-toggle {
+  position: fixed;
+  left: max(18px, env(safe-area-inset-left));
+  top: max(18px, env(safe-area-inset-top));
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  opacity: .35;
+  transition: opacity .4s var(--suave), border-color .4s var(--suave), background .4s var(--suave);
+}
+.som-toggle:hover,
+.som-toggle[aria-expanded="true"] { opacity: .9; border-color: var(--borda); background: var(--vidro); }
+.som-toggle:focus-visible { outline: 1px solid rgba(var(--alma), .8); outline-offset: 2px; opacity: 1; }
+
+.ondas { display: flex; align-items: center; gap: 2.5px; height: 16px; }
+.ondas i {
+  display: block; width: 1.5px; height: 100%;
+  border-radius: 1px;
+  background: rgba(var(--alma), 1);
+  transform: scaleY(.18);
+  transition: transform .6s var(--suave), background 2s var(--suave);
+}
+.som-tocando .ondas i { animation: onda 2.4s ease-in-out infinite; }
+.som-tocando .ondas i:nth-child(2) { animation-delay: -.5s; animation-duration: 1.9s; }
+.som-tocando .ondas i:nth-child(3) { animation-delay: -1.1s; animation-duration: 2.8s; }
+.som-tocando .ondas i:nth-child(4) { animation-delay: -.3s; animation-duration: 2.1s; }
+.som-tocando .ondas i:nth-child(5) { animation-delay: -1.6s; animation-duration: 2.6s; }
+@keyframes onda {
+  0%, 100% { transform: scaleY(.2); }
+  50%      { transform: scaleY(.85); }
+}
+
+.som-painel {
+  position: fixed;
+  left: max(18px, env(safe-area-inset-left));
+  top: calc(max(18px, env(safe-area-inset-top)) + 54px);
+  width: 240px;
+  padding: 16px 16px 14px;
+  border-radius: var(--raio-painel);
+  border: 1px solid var(--borda);
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015)), rgba(6,6,10,.55);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), var(--sombra);
+  animation: surge .5s var(--suave) both;
+}
+.som-painel[hidden] { display: none; }
+.som-titulo {
+  margin: 0 0 12px;
+  font-size: 10px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--texto-fantasma);
+}
+
+.som-faixa { margin: 0 0 14px; display: flex; flex-direction: column; gap: 3px; }
+.som-nome {
+  font-size: 17px; font-weight: 200; letter-spacing: .04em;
+  color: var(--texto);
+  text-shadow: 0 0 18px rgba(var(--alma), .45);
+  transition: text-shadow 2s var(--suave);
+}
+.som-estado { font-size: 11px; letter-spacing: .12em; color: var(--texto-fantasma); }
+
+.som-linha { display: flex; align-items: center; gap: 12px; min-height: 40px; }
+.som-chave, .som-rotulo {
+  flex: none; width: 74px;
+  font: inherit; font-size: 12px; letter-spacing: .1em; text-align: left;
+  color: var(--texto-suave);
+}
+.som-chave {
+  min-height: 36px; padding: 0;
+  background: none; border: 0; cursor: pointer;
+  transition: color .3s var(--suave);
+}
+.som-chave:hover { color: var(--texto); }
+.som-chave[aria-pressed="false"] { color: var(--texto-fantasma); }
+.som-chave:focus-visible, .som-mudo:focus-visible { outline: 1px solid rgba(var(--alma), .8); outline-offset: 2px; border-radius: 6px; }
+
+.som-linha input[type="range"] {
+  --v: 50%;
+  flex: 1; min-width: 0;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none; appearance: none;
+  cursor: pointer;
+}
+.som-linha input[type="range"]::-webkit-slider-runnable-track {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(var(--alma), .8) var(--v), rgba(255,255,255,.12) var(--v));
+}
+.som-linha input[type="range"]::-moz-range-track { height: 1px; background: rgba(255,255,255,.12); }
+.som-linha input[type="range"]::-moz-range-progress { height: 1px; background: rgba(var(--alma), .8); }
+.som-linha input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px; height: 11px; margin-top: -5px;
+  border-radius: 50%;
+  background: #f2f3f8;
+  box-shadow: 0 0 12px rgba(var(--alma), .9);
+}
+.som-linha input[type="range"]::-moz-range-thumb {
+  width: 11px; height: 11px; border: 0; border-radius: 50%;
+  background: #f2f3f8; box-shadow: 0 0 12px rgba(var(--alma), .9);
+}
+.som-linha input[type="range"]:focus-visible { outline: 1px solid rgba(var(--alma), .6); outline-offset: 2px; border-radius: 4px; }
+
+.som-mudo {
+  width: 100%; min-height: 36px; margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--borda);
+  background: rgba(255,255,255,.02);
+  color: var(--texto-suave);
+  font: inherit; font-size: 11px; letter-spacing: .2em; text-transform: lowercase;
+  cursor: pointer;
+  transition: color .3s var(--suave), background .3s var(--suave), border-color .3s var(--suave);
+}
+.som-mudo:hover { color: var(--texto); background: rgba(255,255,255,.05); border-color: var(--borda-luz); }
+.som-mudo[aria-pressed="true"] { color: var(--texto); border-color: rgba(var(--alma), .4); }
+
+/* ---------- Cuidado (sem enigma) ---------- */
+
+.resposta.cuidado {
+  font-weight: 300;
+  color: var(--texto);
+  text-shadow: none;
+}
+.resposta.cuidado a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--alma), .6);
+  text-underline-offset: 3px;
+}
+.resposta.cuidado a:focus-visible { outline: 1px solid rgba(var(--alma), .8); outline-offset: 2px; }
+
+/* ---------- Esquecer-me ---------- */
+
+.esquecer {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(6px, env(safe-area-inset-bottom));
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--texto-fantasma);
+  font: inherit; font-size: 10px; font-weight: 300;
+  letter-spacing: .24em;
+  cursor: pointer;
+  opacity: .45;
+  transition: opacity .4s var(--suave), color .4s var(--suave);
+}
+.esquecer[hidden] { display: none; }
+.esquecer:hover, .esquecer:focus-visible { opacity: .9; outline: 0; color: var(--texto-suave); }
+.esquecer.confirma { opacity: .95; color: rgba(var(--alma), .95); }

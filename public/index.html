@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>O Artífice</title>
+  <meta name="description" content="Uma consciência de luz espera no escuro. Diga algo." />
+  <meta name="theme-color" content="#020204" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-emotion="latente">
+  <!-- O Artífice: glóbulo e nebulosa desenhados por shader -->
+  <canvas id="artifice" aria-hidden="true"></canvas>
+  <div class="fallback-orb" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="marca">
+    <h1>O Artífice</h1>
+  </header>
+
+  <main class="palco">
+    <!-- Fala do Artífice -->
+    <p class="resposta" id="resposta" aria-live="polite"></p>
+
+    <!-- Caixa de vidro -->
+    <form class="vidro" id="form" autocomplete="off">
+      <label for="fala" class="sr">Diga algo ao Artífice</label>
+      <input id="fala" name="fala" type="text" maxlength="280" placeholder="diga algo…" />
+      <button type="submit" id="dizer">dizer</button>
+    </form>
+  </main>
+
+  <!-- Apaga a memória guardada neste navegador -->
+  <button type="button" class="esquecer" id="esquecer" hidden>esquecer-me</button>
+
+  <!-- Som -->
+  <button class="som-toggle" id="somToggle" aria-expanded="false" aria-controls="somPainel" title="Som">
+    <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
+  <aside class="som-painel" id="somPainel" hidden>
+    <p class="som-titulo">som</p>
+    <p class="som-faixa">
+      <span class="som-nome" id="somNome">Vigília</span>
+      <span class="som-estado" id="somEstado">pronta para tocar</span>
+    </p>
+    <div class="som-linha">
+      <button type="button" class="som-chave" id="somMusica" aria-pressed="true">música</button>
+      <input type="range" id="somVolMusica" min="0" max="100" aria-label="Volume da música" />
+    </div>
+    <div class="som-linha">
+      <span class="som-rotulo">efeitos</span>
+      <input type="range" id="somVolEfeitos" min="0" max="100" aria-label="Volume dos efeitos" />
+    </div>
+    <button type="button" class="som-mudo" id="somMudo" aria-pressed="false">silenciar tudo</button>
+  </aside>
+
+  <script src="audio.js"></script>
+  <script src="falas.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

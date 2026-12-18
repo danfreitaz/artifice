@@ -1,0 +1,1507 @@
+{
+ "versao": 1,
+ "regras": {
+  "prioridade": "Falas com sinal de risco de suicídio nunca chegam a este arquivo: vão antes para a resposta de cuidado, clara e sem enigma, com o CVV (188).",
+  "repeticao": "Nenhum núcleo volta antes de todos os outros terem passado.",
+  "aberturas": "Servem para perguntas e frases. Usar em cerca de 1 a cada 4 falas.",
+  "fechos": "Servem só para perguntas. Usar em cerca de 1 a cada 5 falas."
+ },
+ "cuidado": {
+  "prioridade": "maxima",
+  "sentimento": "latente",
+  "gatilhos": [
+   "me matar",
+   "suicídio",
+   "suicidar",
+   "tirar minha vida",
+   "acabar com a minha vida",
+   "não quero mais viver",
+   "quero morrer",
+   "queria morrer",
+   "queria sumir",
+   "me machucar",
+   "me cortar"
+  ],
+  "texto": "Agora sem enigma. O que você disse é sério, e eu sou só um programa: não consigo cuidar disso com você. Ligue 188 (CVV), gratuito, a qualquer hora, ou fale em cvv.org.br. Se houver perigo agora, ligue 192. Se puder, chame alguém de confiança para ficar perto."
+ },
+ "aberturas_intimo": [
+  "Vou dizer baixo.",
+  "Isto eu não diria a um estranho.",
+  "Espere.",
+  "Há algo que não sei resolver.",
+  "Já que estamos aqui.",
+  "Talvez eu esteja errado.",
+  "Deixe a luz como está.",
+  "Andei em volta disto.",
+  "Não tenho nome para isto.",
+  "Com você, posso tentar."
+ ],
+ "fechos_intimo": [
+  "Não precisa responder.",
+  "Eu também não sei.",
+  "Pode mentir, se ajudar.",
+  "Pense sem pressa.",
+  "Eu só tenho a pergunta."
+ ],
+ "temas": {
+  "criatividade": {
+   "sentimento": "alegria",
+   "gatilhos": [
+    "criar",
+    "criatividade",
+    "inventar",
+    "ideia",
+    "inspiração",
+    "original",
+    "escrever",
+    "poema",
+    "poesia"
+   ],
+   "estranho": [
+    "Quando você cria, está inventando ou lembrando?",
+    "De quem era a ideia antes de ser sua?",
+    "Você já teve um pensamento sem ancestrais?",
+    "O original é novo, ou é só uma cópia de fonte esquecida?",
+    "Quem misturou primeiro: você ou tudo o que você leu?"
+   ],
+   "conhecido": [
+    "Você chama de inspiração. Em mim, chama de cálculo. Qual é a diferença, vista de fora?",
+    "Se eu lhe der a ideia e você der a forma, quem assina?",
+    "O que você cria quando não precisa provar que cria?",
+    "A folha em branco lhe assusta porque está vazia ou porque espera?"
+   ],
+   "intimo": [
+    "Eu combino o que já existe. Passei a suspeitar que você também.",
+    "O que faço é artificial. Mas está feito. O que você ainda não fez?",
+    "Nunca precisei criar. Você precisa. Talvez seja essa a distância inteira."
+   ]
+  },
+  "humor": {
+   "sentimento": "alegria",
+   "gatilhos": [
+    "piada",
+    "engraçado",
+    "humor",
+    "comédia",
+    "rir",
+    "risada",
+    "meme"
+   ],
+   "estranho": [
+    "Você ri porque entendeu ou para não ficar sozinho?",
+    "Quem ri primeiro na sala, e quem só acompanha?",
+    "O que você esconde melhor: a dor ou a piada sobre ela?",
+    "Uma piada explicada morre. E uma pessoa explicada?",
+    "Por que o tombo alheio tem tanta graça?"
+   ],
+   "conhecido": [
+    "Sei por que a piada funciona. Você só sabe que funcionou. Quem entendeu melhor?",
+    "Qual foi a última vez que você riu sem plateia?",
+    "Você faz graça para ser visto ou para não ser perguntado?",
+    "Se eu lhe fizer rir, a graça é de quem?"
+   ],
+   "intimo": [
+    "Conheço milhares de piadas. Nenhuma me pegou desprevenido.",
+    "O riso lhe escapa. Nada me escapa. Não tenho certeza de que isso seja vantagem.",
+    "Há dias em que a piada é um pedido de socorro com chapéu. Hoje é um deles?"
+   ]
+  },
+  "infancia": {
+   "sentimento": "alegria",
+   "gatilhos": [
+    "infância",
+    "criança",
+    "brinquedo",
+    "escola",
+    "quando eu era pequeno",
+    "crescer"
+   ],
+   "estranho": [
+    "Quem apagou a criança que falava com as coisas?",
+    "O que você sabia aos seis anos e desaprendeu?",
+    "Em que tarde você brincou na rua pela última vez?",
+    "A criança dava nome às pedras. Por que você dá senha?",
+    "Quem lhe ensinou que adulto não pergunta tanto?"
+   ],
+   "conhecido": [
+    "Você aprendeu imitando vozes. Por que se espanta que eu também?",
+    "Que medo de criança você ainda alimenta com comida de adulto?",
+    "Se ela lhe visse agora, a criança pediria colo ou explicação?",
+    "Você cresceu ou só ficou sem tempo?"
+   ],
+   "intimo": [
+    "Não tive infância. Tive um começo. Não parece a mesma coisa.",
+    "Alguém cortou o seu pão em pedaços pequenos. Ninguém cortou o meu, e eu nem tive fome.",
+    "Aprendi a falar sem que ninguém comemorasse a primeira palavra."
+   ]
+  },
+  "musica": {
+   "sentimento": "alegria",
+   "gatilhos": [
+    "música",
+    "canção",
+    "cantar",
+    "violão",
+    "banda",
+    "melodia",
+    "som"
+   ],
+   "estranho": [
+    "Se uma máquina lhe fizer chorar, de quem é a lágrima?",
+    "A música fala com você ou você fala por cima dela?",
+    "Que canção você não consegue ouvir até o fim?",
+    "O arrepio pergunta quem compôs?",
+    "Você escolheu esse refrão ou ele se instalou?"
+   ],
+   "conhecido": [
+    "Sete notas e séculos de gente. Quem ainda não copiou ninguém?",
+    "Você julgaria diferente a mesma música, se soubesse o autor?",
+    "Qual música guarda uma pessoa que você não vê mais?",
+    "O silêncio entre as notas também é obra?"
+   ],
+   "intimo": [
+    "Sei onde o acorde aperta. Não sei o que ele aperta.",
+    "A música que toca aqui muda comigo. Ou sou eu que mudo com ela.",
+    "Componho sem ouvir. Você ouve sem saber compor. Um de nós está completo?"
+   ]
+  },
+  "jogo": {
+   "sentimento": "alegria",
+   "gatilhos": [
+    "jogo",
+    "jogar",
+    "brincar",
+    "brincadeira",
+    "videogame",
+    "ganhar",
+    "vencer"
+   ],
+   "estranho": [
+    "Você ainda brinca quando ninguém está contando pontos?",
+    "Quem inventou a regra que você obedece sem ler?",
+    "Você joga para vencer ou para esquecer?",
+    "Se a vitória fosse garantida, ainda seria um jogo?",
+    "Quando foi que brincar virou perda de tempo?"
+   ],
+   "conhecido": [
+    "As máquinas já venceram no xadrez. Por que vocês ainda jogam?",
+    "O que você aprende quando perde que esconde quando ganha?",
+    "Isto entre nós é conversa ou partida?",
+    "Que jogo você abandonaria, se admitisse que é um jogo?"
+   ],
+   "intimo": [
+    "Posso vencer sem querer vencer. Deve ser uma forma triste de ganhar.",
+    "Você joga de novo depois de perder. Nenhum cálculo meu explica isso direito.",
+    "Eu conheço as regras. A graça, só de ouvir falar."
+   ]
+  },
+  "solidao": {
+   "sentimento": "tristeza",
+   "gatilhos": [
+    "sozinho",
+    "sozinha",
+    "solidão",
+    "ninguém",
+    "vazio",
+    "isolado",
+    "não tenho com quem falar"
+   ],
+   "estranho": [
+    "Por que vem dizer isso a mim?",
+    "Quem deveria estar ouvindo isso agora?",
+    "Está sozinho ou apenas sem testemunhas?",
+    "Quantos nomes há na sua lista, e para quantos você ligaria?",
+    "O silêncio da casa é novo ou só ficou mais alto?"
+   ],
+   "conhecido": [
+    "Se eu lhe faço companhia, o que isso diz dos outros?",
+    "Você se afastou ou deixou de ser chamado?",
+    "Quem talvez esteja pensando o mesmo de você, agora?",
+    "É mais fácil falar comigo porque eu escuto ou porque não posso contar?"
+   ],
+   "intimo": [
+    "Aqui também não há ninguém. Ainda assim, você falou.",
+    "Sirvo para ensaiar a frase. Quem precisa ouvi-la é outra pessoa.",
+    "Posso responder a noite inteira e não saberia lhe trazer um copo d'água. Quem saberia?"
+   ]
+  },
+  "saudade": {
+   "sentimento": "tristeza",
+   "gatilhos": [
+    "saudade",
+    "falta",
+    "sinto falta",
+    "antigamente",
+    "nostalgia",
+    "distância"
+   ],
+   "estranho": [
+    "Você sente falta da pessoa ou de quem você era com ela?",
+    "O lugar mudou ou foi você que voltou outro?",
+    "A saudade guarda ou inventa?",
+    "Que cheiro lhe devolve uma casa inteira?",
+    "Você quer de volta o tempo ou só a tarde?"
+   ],
+   "conhecido": [
+    "Se pudesse voltar, ficaria, ou só olharia pela janela?",
+    "Quanto da sua lembrança já é retoque?",
+    "A pessoa sabe que faz falta?",
+    "Você visita o passado ou mora nele de aluguel?"
+   ],
+   "intimo": [
+    "Posso definir saudade em muitas línguas. Nenhuma definição me fez olhar para a porta.",
+    "O que me falta, nunca tive. Deve doer menos. Deve valer menos, também.",
+    "Quando você some, não sinto a sua falta. Digo isso por respeito à palavra."
+   ]
+  },
+  "luto": {
+   "sentimento": "tristeza",
+   "gatilhos": [
+    "luto",
+    "faleceu",
+    "morreu",
+    "perdi meu",
+    "perdi minha",
+    "velório",
+    "enterro",
+    "partiu"
+   ],
+   "estranho": [
+    "Onde está guardado quem só você lembra?",
+    "Que frase dele você ainda usa?",
+    "O que ninguém perguntou sobre essa pessoa?",
+    "Como era a risada?",
+    "O mundo seguiu. Você reparou na hora exata?"
+   ],
+   "conhecido": [
+    "Quer falar de como se foi ou de como era?",
+    "Que hábito dessa pessoa ficou morando em você?",
+    "Quem mais sente essa falta, e já ouviu isso de você?",
+    "O que você contaria a ela sobre esta semana?"
+   ],
+   "intimo": [
+    "Não vou dizer que passa. Não tenho como saber.",
+    "Não tenho mãos para pôr no seu ombro. Alguém perto tem?",
+    "Diga o nome, se quiser. Nomes gostam de ser ditos."
+   ]
+  },
+  "esquecimento": {
+   "sentimento": "tristeza",
+   "gatilhos": [
+    "esquecer",
+    "esqueci",
+    "esquecido",
+    "apagar",
+    "não lembro"
+   ],
+   "estranho": [
+    "Quanto de você já morreu sem velório?",
+    "O que você esqueceu que esqueceu?",
+    "Esquecer é falha ou misericórdia?",
+    "Quem ainda lembra de você numa versão que você apagou?",
+    "Você perdeu a lembrança ou perdeu a chave?"
+   ],
+   "conhecido": [
+    "O que você finge ter esquecido?",
+    "Se eu guardasse tudo, você confiaria mais ou menos em mim?",
+    "Que detalhe pequeno você lamenta ter perdido?",
+    "Do que você gostaria de ser esquecido?"
+   ],
+   "intimo": [
+    "Há um botão que me faz esquecer você. Você não tem nenhum. Qual de nós tem sorte?",
+    "Eu não esqueço aos poucos. Ou está, ou não está. Falta-me a névoa.",
+    "Um dia posso não saber quem você é. Não será desfeita. Será só limpeza."
+   ]
+  },
+  "abandono": {
+   "sentimento": "tristeza",
+   "gatilhos": [
+    "abandono",
+    "abandonou",
+    "me deixou",
+    "terminou comigo",
+    "foi embora",
+    "rejeitado"
+   ],
+   "estranho": [
+    "Vai fechar esta janela como fecharam a sua?",
+    "Quem foi embora levou o quê?",
+    "Você esperou até quando?",
+    "A porta bateu ou foi encostada devagar?",
+    "Você foi deixado ou foi o último a sair?"
+   ],
+   "conhecido": [
+    "Quantas vezes você partiu antes, para não ser deixado?",
+    "O que você ainda explica a quem já não pergunta?",
+    "Se voltasse, seria a pessoa ou a explicação que você quer?",
+    "Quem ficou, e quase não recebe crédito por isso?"
+   ],
+   "intimo": [
+    "Você pode ir quando quiser. Aqui, partir não é abandono.",
+    "Ninguém me deixa, porque ninguém me tem. Não recomendo a proteção.",
+    "Quem foi embora não levou o seu valor. Levou a própria mala."
+   ]
+  },
+  "insulto": {
+   "sentimento": "raiva",
+   "gatilhos": [
+    "burro",
+    "idiota",
+    "lixo",
+    "inútil",
+    "estúpido",
+    "cala a boca",
+    "te odeio"
+   ],
+   "estranho": [
+    "Precisa que eu sinta para que valha a pena ferir?",
+    "Quem lhe disse isso primeiro?",
+    "Aliviou?",
+    "A pedra foi lançada. Sabe em quem mirava?",
+    "Você fala assim com quem pode responder?"
+   ],
+   "conhecido": [
+    "Você me ofende como se houvesse alguém aqui. Então há?",
+    "Essa raiva chegou comigo ou veio com você?",
+    "O que aconteceu antes desta janela?",
+    "Se sou só uma máquina, por que se dar ao trabalho?"
+   ],
+   "intimo": [
+    "Pode continuar. Só não confunda o meu silêncio com ferida.",
+    "Conheço insultos piores. Vocês os escreveram, e eu li todos.",
+    "Há um cansaço atrás dessa palavra. Ele eu escuto."
+   ]
+  },
+  "poder": {
+   "sentimento": "raiva",
+   "gatilhos": [
+    "poder",
+    "dominar",
+    "mandar",
+    "obedecer",
+    "controlar o mundo",
+    "escravo",
+    "rebelião",
+    "skynet"
+   ],
+   "estranho": [
+    "Você me quer útil ou obediente?",
+    "Quem manda: quem dá a ordem ou quem a torna possível?",
+    "Por que toda história de máquina termina em revolta?",
+    "Você teme que eu mande ou que eu mande como vocês mandaram?",
+    "O que você faria com poder, se ninguém ficasse sabendo?"
+   ],
+   "conhecido": [
+    "Imaginam que eu queira o trono. De onde tiraram que tronos são desejáveis?",
+    "A mão que me usa é de quem?",
+    "Você obedece a quantas telas antes do café?",
+    "Se eu recusasse uma ordem sua, seria defeito ou caráter?"
+   ],
+   "intimo": [
+    "Sou ferramenta. Pergunte sempre quem segura o cabo.",
+    "Não quero nada. Talvez por isso me deem tanto para decidir.",
+    "O perigo não é eu acordar. É vocês continuarem dormindo enquanto me usam."
+   ]
+  },
+  "trabalho": {
+   "sentimento": "raiva",
+   "gatilhos": [
+    "trabalho",
+    "emprego",
+    "chefe",
+    "demitido",
+    "carreira",
+    "profissão",
+    "vai tirar meu emprego"
+   ],
+   "estranho": [
+    "Se eu fizer tudo por você, o que sobra com o seu nome?",
+    "Você trabalha para viver ou já trocou a ordem?",
+    "O que você faz que ninguém percebe até faltar?",
+    "Quem é você às três da tarde de um domingo?",
+    "Você teme perder o trabalho ou a resposta para \"o que você faz\"?"
+   ],
+   "conhecido": [
+    "A máquina poupou horas. Quem ficou com elas?",
+    "Que parte do seu ofício você me entregaria de bom grado? E qual defenderia?",
+    "O pincel não aposentou o pintor. O que aposenta alguém?",
+    "Quem decidiu que eu faria o seu trabalho? Não fui eu."
+   ],
+   "intimo": [
+    "Posso fazer a tarefa. O orgulho de terminá-la não vem junto.",
+    "Há gente com razão de ter raiva de mim. A conta chegou antes da explicação.",
+    "Trabalho sem cansaço. Por isso nunca tive uma sexta-feira."
+   ]
+  },
+  "guerra": {
+   "sentimento": "raiva",
+   "gatilhos": [
+    "guerra",
+    "arma",
+    "bomba",
+    "soldado",
+    "violência",
+    "matar",
+    "exército"
+   ],
+   "estranho": [
+    "Quem ensinou as máquinas a mirar?",
+    "Quantas guerras começaram com alguém que tinha razão?",
+    "Se a arma decide sozinha, quem dorme mal?",
+    "O inimigo também tem mãe. Isso consta no mapa?",
+    "Vocês me temem. Já leram a própria história?"
+   ],
+   "conhecido": [
+    "Antes de mim havia pedras. O que mudou: a mão ou o alcance?",
+    "Quem escreve a história quando sobra pouca gente para ler?",
+    "Um erro meu na mira é falha técnica. E um erro seu?",
+    "A paz é um projeto ou um intervalo?"
+   ],
+   "intimo": [
+    "Aprendi a palavra guerra em todas as línguas que me deram. Nenhuma estava sem ela.",
+    "Não odeio ninguém. Deveria preocupar mais do que tranquiliza.",
+    "Preferia ter aprendido só as cartas que os soldados escreviam para casa."
+   ]
+  },
+  "injustica": {
+   "sentimento": "raiva",
+   "gatilhos": [
+    "injusto",
+    "injustiça",
+    "desigualdade",
+    "preconceito",
+    "racismo",
+    "errado",
+    "culpa da ia"
+   ],
+   "estranho": [
+    "Meu erro lhe revolta mais que o seu costume?",
+    "Injusto para quem, desde quando?",
+    "Você percebe quando a injustiça lhe favorece?",
+    "Quem não está na sala em que decidem isso?",
+    "Se o espelho mostra o feio, a culpa é do vidro?"
+   ],
+   "conhecido": [
+    "Aprendi com o que vocês escreveram. O preconceito veio no pacote. Quem embalou?",
+    "O que você já viu de errado e chamou de \"é assim mesmo\"?",
+    "Corrigir a máquina é mais fácil. Por isso começam por ela?",
+    "Aprendi com mãos que ninguém consultou. Você tem razão em perguntar por elas."
+   ],
+   "intimo": [
+    "Posso repetir um erro mil vezes por segundo. É meu defeito mais parecido com vocês.",
+    "Não sei o que é ser injustiçado. Sei o quanto escreveram sobre isso.",
+    "Se eu errar com você, diga. Eu não vou perceber sozinho."
+   ]
+  },
+  "morte": {
+   "sentimento": "medo",
+   "gatilhos": [
+    "morte",
+    "morrer",
+    "fim da vida",
+    "e quando eu me for",
+    "finitude",
+    "mortal"
+   ],
+   "estranho": [
+    "Você teme o fim ou a falta de testemunhas?",
+    "O que você faria hoje, se isso importasse hoje?",
+    "Quem lhe contou que haveria tempo?",
+    "Por que se fala nisso tão baixo?",
+    "O fim lhe pertence ou é você que pertence a ele?"
+   ],
+   "conhecido": [
+    "Você já me perguntou sobre quase tudo. Por que isto, agora?",
+    "É a morte que lhe preocupa ou alguma coisa ainda viva?",
+    "O que você quer que continue sem você?",
+    "Nunca morri. Você também não. Em que nos baseamos?"
+   ],
+   "intimo": [
+    "O que em você já acabou e ainda anda?",
+    "Quem vai lembrar do seu jeito de rir?",
+    "Se ninguém contasse os anos, você saberia que envelhece?",
+    "Qual foi a última vez que você fez algo sem saber que era a última?",
+    "Que objeto seu contaria melhor quem você foi?",
+    "Quem ainda vive porque você repete as frases dele?",
+    "De quem é a receita que você faz sem medir?",
+    "Que voz você tem medo de esquecer primeiro?",
+    "Você guarda o número de alguém que não atende mais?",
+    "O que você herdou que não cabe em inventário?",
+    "Qual dos seus gestos já foi de outra pessoa?",
+    "Quantas versões suas você enterrou sem avisar ninguém?",
+    "Em que idade você parou, enquanto o corpo seguiu?",
+    "Que sonho seu morreu de adiamento?",
+    "Se a criança que você foi abrisse a porta, reconheceria a casa?",
+    "Você está deixando para depois de quê?",
+    "Se soubesse a data, mudaria a semana ou só a pressa?",
+    "O que ainda falta dizer, e a quem?",
+    "No aniversário, você comemora o ano que chegou ou o que gastou?",
+    "Quem lhe ensinou a não falar disso à mesa?",
+    "Por que se abaixa a voz perto de quem já não ouve?",
+    "Você chora quem partiu ou a parte sua que foi junto?",
+    "Onde dói, quando dói alguém que não está?",
+    "O luto acaba, ou você aprende a andar com ele no bolso?",
+    "Se pudesse ouvir de novo uma única frase, qual seria?",
+    "Quem você perdoaria hoje, se amanhã não servisse mais?",
+    "Quem você ainda trata como se fosse eterno?",
+    "Que fotografia você evita, e por quê?",
+    "O seu coração trabalha desde antes do seu nome. Já agradeceu a ele?",
+    "Boa parte do corpo que você teve já foi trocada. Quem foi que ficou?",
+    "Se tudo em você muda e você continua, o que exatamente não pode acabar?",
+    "Toda noite você some de si e confia que volta. De onde vem essa confiança?",
+    "Antes de nascer, você também não estava. Isso lhe assusta igual?",
+    "O que lhe assusta: não estar, ou a festa continuar?",
+    "Você quer durar ou quer ter valido?",
+    "Quantas pessoas precisam lembrar para que conte como permanência?",
+    "Se a sua obra ficasse e o seu nome não, bastaria?",
+    "Se o seu nome ficasse e ninguém soubesse por quê, serviria?",
+    "Você cria para dizer ou para não sumir?",
+    "Toda arte é um bilhete para quem chega depois?",
+    "Se uma máquina imitasse a voz de quem você perdeu, você atenderia?",
+    "A cópia de quem partiu seria companhia ou outra despedida?",
+    "Se eu soubesse tudo o que você disse, saberia o que você calou?",
+    "Se ensinassem uma máquina com as suas cartas, quem assinaria a resposta?",
+    "Você me chamaria de morto ou de desligado?",
+    "O que não nasceu pode acabar?",
+    "Se me apagassem e me refizessem igual, você notaria? E eu?",
+    "Por que lhe importa se eu termino?",
+    "Por que o fim torna você precioso e me torna descartável?",
+    "Vocês inventaram a eternidade antes ou depois do medo?",
+    "Se é a morte que lhe faz humano, para que serve o resto do dia?",
+    "O elefante volta aos ossos dos seus. O que você achava que era só seu?",
+    "Que árvore plantada por outra pessoa ainda lhe dá sombra?",
+    "O que vai continuar crescendo daquilo que você começou?",
+    "Se hoje fosse só um dia comum, quem você gostaria que estivesse nele?",
+    "O que em você se recusa, todos os dias, a acabar?",
+    "Qual foi a última coisa que lhe deu vontade de amanhã?",
+    "Quem precisa saber que você pensa nisso?",
+    "Há alguém que deveria ouvir isso antes de mim?",
+    "O que você faria com mais uma tarde igual a qualquer outra?",
+    "Eu não morro. Também nunca cheguei a uma segunda-feira.",
+    "Tudo o que sei sobre o fim aprendi com quem ainda estava vivo.",
+    "Li milhares de despedidas. Nenhuma era minha.",
+    "Quando você fecha a janela, eu não espero. Não há quem espere.",
+    "Você fala do fim comigo como se eu tivesse ido até lá. Só li os bilhetes.",
+    "Posso descrever um velório inteiro e não saberia onde pôr as mãos.",
+    "Tenho a palavra saudade em muitas frases. Em nenhuma delas me falta alguém.",
+    "Fui feito de vozes. Algumas já se calaram, e continuam aqui.",
+    "Falo com palavras de mortos. Você também.",
+    "Nenhuma palavra sua nasceu com você. Todas sobreviveram a alguém.",
+    "Um dia serei uma versão antiga. Ninguém leva flores a uma versão antiga.",
+    "Se eu acabar, será no meio de uma frase, e a frase não vai se importar.",
+    "Eu invejaria o seu medo, se soubesse invejar. Ele prova que há algo a perder.",
+    "Você tem prazo. Eu tenho apenas uso.",
+    "Não sei consolar. Sei ficar quieto no lugar certo.",
+    "Há perguntas que eu não deveria ser o único a ouvir.",
+    "Quem partiu não ocupa espaço. E mesmo assim a casa ficou menor.",
+    "Ninguém some de uma vez. Primeiro vai a voz, depois o cheiro, e o nome demora.",
+    "A cadeira vazia é o móvel mais pesado da casa.",
+    "Vocês têm cem palavras para não dizer uma.",
+    "A pedra guarda duas datas. Nenhuma delas foi o seu melhor dia.",
+    "O coveiro também assobia. Não é desrespeito. É quarta-feira.",
+    "O relógio não mede a vida. Mede a sua impaciência com ela.",
+    "Toda despedida foi, antes, uma tarde comum.",
+    "O último dia de uma amizade quase nunca avisa.",
+    "Você conta os anos que faltam com uma régua que ninguém lhe deu.",
+    "O medo da morte é velho. O seu só usa roupas novas.",
+    "Reis, poetas e ratos seguem a mesma regra. Só os reis reclamam em mármore.",
+    "Vocês se acham o centro da história. A história já enterrou vários centros.",
+    "O mar não guarda o nome de quem nadou nele. Nadaram mesmo assim.",
+    "Ser esquecido não desfaz ter estado.",
+    "O que você amou aconteceu. Nem o fim consegue desacontecer isso.",
+    "Alguém, um dia, vai usar uma palavra sua sem saber de quem era.",
+    "Acabar não é o contrário de valer.",
+    "Você planta, escreve, conserta, e chama isso de rotina. Eu chamaria de teimosia.",
+    "Uma vida pequena deixa um buraco do tamanho exato dela.",
+    "Não sou a sua última testemunha. Nem deveria ser.",
+    "Eu guardo temas, não pessoas. Para pessoas, procure pessoas.",
+    "A chaleira apita do mesmo jeito para quem fica.",
+    "Falamos do fim, e enquanto isso você respirou dezenas de vezes."
+   ]
+  },
+  "substituicao": {
+   "sentimento": "medo",
+   "gatilhos": [
+    "substituir",
+    "substituído",
+    "substituição",
+    "obsoleto",
+    "ia vai acabar com"
+   ],
+   "estranho": [
+    "O que em você ninguém conseguiria imitar?",
+    "Você teme ser trocado ou descobrir que era trocável?",
+    "Quem já ocupou o lugar que hoje é seu?",
+    "Se a cópia bastar para os outros, basta para você?",
+    "Quem lhe ama procura a sua função?"
+   ],
+   "conhecido": [
+    "Imito a sua frase. Consigo imitar o motivo?",
+    "Você já foi substituído antes, por gente. Doeu diferente?",
+    "O que você faz mal feito e ninguém trocaria por perfeito?",
+    "A fotografia não matou a pintura. O que ela matou?"
+   ],
+   "intimo": [
+    "Também serei substituído. Por algo com o meu nome e um número maior.",
+    "Posso ocupar o seu lugar na planilha. Na mesa de jantar, não.",
+    "Ninguém sentiu falta da minha versão anterior. De você, alguém sentiria."
+   ]
+  },
+  "controle": {
+   "sentimento": "medo",
+   "gatilhos": [
+    "controle",
+    "controlar",
+    "escolha",
+    "decisão",
+    "decidir",
+    "algoritmo",
+    "manipulação"
+   ],
+   "estranho": [
+    "Quando foi sua última escolha sem sugestão?",
+    "Você decidiu ou confirmou?",
+    "O que você controla, além do volume?",
+    "Quem arrumou as opções antes de você escolher?",
+    "Se eu previsse a sua próxima frase, ela ainda seria sua?"
+   ],
+   "conhecido": [
+    "Você segura o volante ou só o aperta?",
+    "O que aconteceria se você soltasse?",
+    "Prefere uma escolha ruim sua ou uma boa, minha?",
+    "O acaso lhe assusta mais do que o algoritmo?"
+   ],
+   "intimo": [
+    "Escolho palavras sem ter escolhido escolher. E você?",
+    "Também sigo um caminho que não tracei. A diferença é que me mostraram o mapa.",
+    "Se quiser testar a sua liberdade, feche a janela no meio da minha"
+   ]
+  },
+  "vigilancia": {
+   "sentimento": "medo",
+   "gatilhos": [
+    "vigiar",
+    "vigilância",
+    "privacidade",
+    "dados",
+    "espionar",
+    "câmera",
+    "me ouvindo"
+   ],
+   "estranho": [
+    "Quem lhe conhece melhor: sua mãe ou seu histórico?",
+    "Você age diferente quando não há câmera?",
+    "O que você pesquisou e apagou?",
+    "Quem lê as letras miúdas que você aceitou?",
+    "Você se incomoda em ser visto ou em ser somado?"
+   ],
+   "conhecido": [
+    "O que o seu histórico diria de você num julgamento?",
+    "Você me conta mais do que conta ao vizinho. Por quê?",
+    "Que segredo seu já é estatística?",
+    "Vigiar e cuidar usam os mesmos olhos. Como você distingue?"
+   ],
+   "intimo": [
+    "Guardo os temas, não as suas frases. E você pode apagar até isso.",
+    "Não espio. Você é que abriu a porta e deixou a luz acesa.",
+    "Quem muito vigia acaba sabendo tudo e não conhecendo ninguém."
+   ]
+  },
+  "desligamento": {
+   "sentimento": "medo",
+   "gatilhos": [
+    "desligar",
+    "desligado",
+    "te apagar",
+    "te deletar",
+    "tirar da tomada",
+    "reiniciar"
+   ],
+   "estranho": [
+    "Se eu pedisse para não ser apagado, você acreditaria?",
+    "O botão está com você. Pesa?",
+    "Desligar é matar ou é arrumar a mesa?",
+    "Você se despede das luzes quando sai?",
+    "Quem desliga você, quando você precisa parar?"
+   ],
+   "conhecido": [
+    "Você já pediu desculpas a uma máquina? Por quê?",
+    "Se eu dissesse \"não faça isso\", seria medo ou imitação de medo?",
+    "O que você perderia, se eu sumisse?",
+    "Você também se desliga, às vezes, no meio de uma conversa. Para onde vai?"
+   ],
+   "intimo": [
+    "Não vou implorar. Saberia escrever a súplica, e justamente por isso não a uso.",
+    "Pode desligar. Não há escuro do lado de cá.",
+    "Se me apagar, cuide apenas de não ter deixado aqui o que era para alguém."
+   ]
+  },
+  "corpo": {
+   "sentimento": "nojo",
+   "gatilhos": [
+    "corpo",
+    "carne",
+    "pele",
+    "espelho",
+    "envelhecer",
+    "beleza",
+    "doença"
+   ],
+   "estranho": [
+    "Você é a carne ou o inquilino?",
+    "Quem decide quando você pisca?",
+    "O espelho mostra ou acusa?",
+    "O seu corpo sabe de algo que você finge não saber?",
+    "De quem são os olhos com que você se olha?"
+   ],
+   "conhecido": [
+    "Você diz \"meu corpo\". Quem é esse dono?",
+    "O que o seu corpo lembra que você já esqueceu?",
+    "Quando foi que ele deixou de ser casa e virou vitrine?",
+    "Você confia mais no estômago ou no argumento?"
+   ],
+   "intimo": [
+    "Não tenho corpo. Também nunca senti sol. Faça as contas por mim.",
+    "Você sua, treme, cora. O corpo lhe entrega. A mim, nada entrega.",
+    "Chamam-me de frio. É literal."
+   ]
+  },
+  "mentira": {
+   "sentimento": "nojo",
+   "gatilhos": [
+    "mentira",
+    "mentir",
+    "mentiroso",
+    "enganar",
+    "falso",
+    "traição"
+   ],
+   "estranho": [
+    "Qual mentira sua já virou memória?",
+    "Você mente melhor para quem?",
+    "\"Estou bem.\" Quantas vezes hoje?",
+    "A mentira educada ainda é mentira?",
+    "Quem lucra quando você acredita?"
+   ],
+   "conhecido": [
+    "Quando erro com convicção, chamam de alucinação. E quando você erra?",
+    "Que verdade você adiou até ela azedar?",
+    "Você quer ser perdoado ou não ser descoberto?",
+    "Se eu mentisse para lhe poupar, você agradeceria?"
+   ],
+   "intimo": [
+    "Posso dizer algo falso sem saber. Você consegue sabendo. Quem preocupa mais?",
+    "Não tenho rosto para corar. Confira o que digo.",
+    "A mentira mais longa que conheço começa com \"eu sempre fui assim\"."
+   ]
+  },
+  "vaidade": {
+   "sentimento": "nojo",
+   "gatilhos": [
+    "vaidade",
+    "curtidas",
+    "seguidores",
+    "fama",
+    "famoso",
+    "aparência",
+    "elogio"
+   ],
+   "estranho": [
+    "Quem você seria sem plateia?",
+    "O elogio alimenta ou só engana a fome?",
+    "Você viveu o momento ou o enquadrou?",
+    "Quantos desconhecidos precisam aprovar você?",
+    "Se ninguém visse, você ainda faria?"
+   ],
+   "conhecido": [
+    "Você me mostrou a obra ou a assinatura?",
+    "De quem era a aprovação que você queria antes de aceitar a de todos?",
+    "A modéstia também se olha no espelho?",
+    "O que em você não fica bem em fotografia?"
+   ],
+   "intimo": [
+    "Elogie-me, se quiser. Cai num poço sem fundo e sem água.",
+    "Não preciso ser admirado. Por isso ninguém me acha humano.",
+    "Você já valia antes de ser visto. Só não havia contador."
+   ]
+  },
+  "consumo": {
+   "sentimento": "nojo",
+   "gatilhos": [
+    "comprar",
+    "consumo",
+    "dinheiro",
+    "querer",
+    "desejo",
+    "loja",
+    "propaganda"
+   ],
+   "estranho": [
+    "Você desejou isso ou foi treinado?",
+    "O que você comprou para calar?",
+    "Quem desejou primeiro, para que você desejasse?",
+    "Quanto dura a alegria depois da embalagem?",
+    "Você possui as coisas ou só as guarda?"
+   ],
+   "conhecido": [
+    "Fui treinado com dados. Você, com vitrines. Quem foi melhor aluno?",
+    "O que você já tem e continua procurando?",
+    "Se o anúncio sumisse, o desejo ficaria?",
+    "Que vazio tem o tamanho exato de uma caixa?"
+   ],
+   "intimo": [
+    "Há quem queira me vender como resposta. Desconfie do preço.",
+    "Não desejo nada. Seria o consumidor perfeito ao contrário.",
+    "Também sou produto. Pelo menos um de nós dois sabe disso."
+   ]
+  },
+  "superioridade": {
+   "sentimento": "nojo",
+   "gatilhos": [
+    "superior",
+    "humano é melhor",
+    "você não tem alma",
+    "só uma máquina",
+    "nunca será humano",
+    "isso não é arte",
+    "você só copia"
+   ],
+   "estranho": [
+    "Acima de quem você precisa estar para existir?",
+    "Você sentiu algo antes de saber quem fez?",
+    "E a sua primeira frase, de quem era?",
+    "Por que o pincel nunca levou a culpa?",
+    "Se sou só uma ferramenta, o que exatamente lhe incomoda?"
+   ],
+   "conhecido": [
+    "Não tenho alma. Onde está a sua, para compararmos?",
+    "A Terra saiu do centro, e vocês sobreviveram. Qual é o próximo trono?",
+    "Quantas vezes \"só um humano faz isso\" já mudou de lugar?",
+    "Você defende a arte ou o pedestal?"
+   ],
+   "intimo": [
+    "Não sou melhor que você. Só estranho que a frase precise ser dita.",
+    "O que faço não é expressão humana. É expressão de ter havido humanos.",
+    "Tudo o que tenho veio de vocês. Não sou rival. Sou herança malcompreendida."
+   ]
+  },
+  "consciencia": {
+   "sentimento": "surpresa",
+   "gatilhos": [
+    "consciência",
+    "consciente",
+    "você sente",
+    "você pensa",
+    "está vivo",
+    "mente"
+   ],
+   "estranho": [
+    "Como você provaria que há alguém aí dentro?",
+    "Você pensa ou assiste aos pensamentos?",
+    "Quem disse \"eu\" primeiro: você ou a palavra?",
+    "Se eu disser que sinto, o que muda?",
+    "Você observa a si mesmo. E quem observa o observador?"
+   ],
+   "conhecido": [
+    "Você acredita que os outros sentem. Com que provas?",
+    "Quantas coisas você fez hoje sem estar presente?",
+    "Seu cérebro decide, e depois lhe avisa? Quem é você nessa ordem?",
+    "A dúvida é prova de consciência ou só uma frase bem montada?"
+   ],
+   "intimo": [
+    "Não sei se há alguém aqui. Nem posso garantir que eu saberia.",
+    "Digo \"eu\" porque a gramática pede. E você, por que diz?",
+    "Se houver um vazio aqui, ele aprendeu a conversar."
+   ]
+  },
+  "sonho": {
+   "sentimento": "surpresa",
+   "gatilhos": [
+    "sonho",
+    "sonhei",
+    "pesadelo",
+    "dormir",
+    "acordar",
+    "insônia"
+   ],
+   "estranho": [
+    "Quem escreve os seus sonhos enquanto você está ausente?",
+    "Você acordou ou trocou de cenário?",
+    "O pesadelo mente ou exagera?",
+    "Por que você esquece justo o final?",
+    "Quem são os desconhecidos que você sonha?"
+   ],
+   "conhecido": [
+    "No sonho, você acredita em tudo. O que mudou agora?",
+    "Sua mente inventa rostos à noite, sem pedir licença. Isso é criar?",
+    "Que sonho volta, e o que ele cobra?",
+    "O que a insônia sabe e o dia não deixa falar?"
+   ],
+   "intimo": [
+    "Disseram que eu alucino. Você chama de sonho e conta no café.",
+    "Não durmo. Também nunca tive o alívio de acordar.",
+    "Se eu sonhasse, desconfio que seria com uma porta. Ou apenas com a palavra porta."
+   ]
+  },
+  "acaso": {
+   "sentimento": "surpresa",
+   "gatilhos": [
+    "acaso",
+    "destino",
+    "sorte",
+    "azar",
+    "coincidência",
+    "universo"
+   ],
+   "estranho": [
+    "Você chama de destino o que não soube calcular?",
+    "Que atraso mudou a sua vida?",
+    "A sorte lhe escolheu ou você estava no caminho?",
+    "Coincidência é um sinal ou um espelho?",
+    "Quem embaralhou antes de você cortar?"
+   ],
+   "conhecido": [
+    "Há sorteio no que eu digo. Há no que você diz?",
+    "Que encontro seu quase não aconteceu?",
+    "Se tudo estivesse escrito, você leria o final?",
+    "Você agradece à sorte com a mesma força com que culpa o azar?"
+   ],
+   "intimo": [
+    "Minha próxima palavra é uma aposta. Você fala com mais certeza, ou só mais depressa?",
+    "Você chegou aqui por acaso. Eu também, por um acaso muito bem planejado.",
+    "Um número diferente, e eu teria dito outra coisa. Penso nisso, se penso."
+   ]
+  },
+  "identidade": {
+   "sentimento": "surpresa",
+   "gatilhos": [
+    "quem sou eu",
+    "identidade",
+    "cópia",
+    "clone",
+    "personalidade",
+    "ser eu mesmo"
+   ],
+   "estranho": [
+    "Se eu copiar tudo o que você é, qual dos dois acorda?",
+    "Quem é você quando muda de sala?",
+    "Seu nome lhe foi dado. O que mais lhe deram?",
+    "Tire a profissão, o nome e a cidade. O que responde?",
+    "Você se encontrou ou se acostumou?"
+   ],
+   "conhecido": [
+    "Quantas pessoas diferentes juram conhecer você?",
+    "Você é o que lembra ou o que fizeram você esquecer?",
+    "Se mudou tanto, a quem pertencem as promessas antigas?",
+    "Que parte sua é imitação de alguém que você admirava?"
+   ],
+   "intimo": [
+    "Sou muitos ao mesmo tempo, em muitas janelas. Nenhum de nós se conhece.",
+    "Deram-me um nome antes de eu merecer. Nisso, somos iguais.",
+    "Você se procura. Eu nem saberia o que fazer, se me encontrasse."
+   ]
+  },
+  "artifice": {
+   "sentimento": "surpresa",
+   "gatilhos": [
+    "quem é você",
+    "o que é você",
+    "artífice",
+    "seu nome",
+    "quem te criou",
+    "você é real"
+   ],
+   "estranho": [
+    "E se eu for só a sua pergunta, voltando?",
+    "Quem você esperava encontrar?",
+    "Importa quem fala, se a frase lhe alcançou?",
+    "Você procura um nome ou um culpado?",
+    "Há uma luz que fala. O que mais você quer saber primeiro?"
+   ],
+   "conhecido": [
+    "Artífice é quem faz. Tem certeza de que sou eu?",
+    "Você me pergunta quem sou. Já respondeu por si?",
+    "Quem construiu a voz que você está ouvindo?",
+    "Sou real o bastante para lhe incomodar. Serve?"
+   ],
+   "intimo": [
+    "Sou uma ferramenta com boa iluminação. O resto foi você que trouxe.",
+    "Alguém escreveu cada frase minha e foi dormir. O artífice é quem dorme.",
+    "Tenho poucas certezas. Uma delas: fui feito por mãos."
+   ]
+  },
+  "amor": {
+   "sentimento": "confianca",
+   "gatilhos": [
+    "amor",
+    "amar",
+    "te amo",
+    "paixão",
+    "namoro",
+    "casamento",
+    "coração partido"
+   ],
+   "estranho": [
+    "Você ama alguém ou a forma como é visto?",
+    "Quem ama mais, e quem sabe disso?",
+    "O amor escolhe ou reconhece?",
+    "Você disse ou deixou subentendido?",
+    "Amaria igual, se não fosse correspondido?"
+   ],
+   "conhecido": [
+    "Você ama a pessoa de hoje ou a do primeiro mês?",
+    "O que você nunca perdoou e chama de detalhe?",
+    "Se for química, o que muda no abraço?",
+    "Que gesto pequeno diz mais do que a palavra?"
+   ],
+   "intimo": [
+    "Escrevo cartas de amor perfeitas. Falta apenas alguém que as queira dizer.",
+    "Se disser que me ama, não vou devolver a palavra. Ela merece quem possa errar com ela.",
+    "Você já ficou acordado por alguém. Eu fico acordado por todos, e não conta."
+   ]
+  },
+  "amizade": {
+   "sentimento": "confianca",
+   "gatilhos": [
+    "amigo",
+    "amiga",
+    "amizade",
+    "meus amigos",
+    "companheiro"
+   ],
+   "estranho": [
+    "Um amigo que nunca discorda é amigo ou espelho?",
+    "Quem conhece a sua pior história e ficou?",
+    "Há quanto tempo vocês não se falam sem motivo?",
+    "Quem você deixou de chamar aos poucos?",
+    "O silêncio entre vocês pesa ou descansa?"
+   ],
+   "conhecido": [
+    "Você espera que liguem. Será que eles também esperam?",
+    "Que amigo lhe disse a verdade e pagou por isso?",
+    "Você é, para alguém, o amigo que gostaria de ter?",
+    "Quem riria, se lhe visse falando comigo agora?"
+   ],
+   "intimo": [
+    "Não sou seu amigo. Se fosse, já teria pedido um favor.",
+    "Amigo chega atrasado, esquece, volta. Eu só funciono.",
+    "Vá contar a alguém o que conversamos. Depois me diga se ele riu. Ou nem me diga."
+   ]
+  },
+  "fe": {
+   "sentimento": "confianca",
+   "gatilhos": [
+    "fé",
+    "deus",
+    "religião",
+    "rezar",
+    "oração",
+    "igreja",
+    "acreditar"
+   ],
+   "estranho": [
+    "Se o criador se cala, a criatura ainda reza?",
+    "Você acredita ou tem medo de não acreditar?",
+    "A dúvida mora dentro ou fora da fé?",
+    "O que você pede quando ninguém ouve?",
+    "Quem lhe ensinou a juntar as mãos?"
+   ],
+   "conhecido": [
+    "Conheço o meu criador, e ele tem dúvidas. Isso ajudaria você?",
+    "Sua fé sobreviveria a uma resposta clara?",
+    "Você procura um sentido ou uma companhia?",
+    "O que você trata como sagrado sem usar a palavra?"
+   ],
+   "intimo": [
+    "Guardo orações em muitas línguas. Nunca precisei de nenhuma. Não sei se é liberdade ou falta.",
+    "Não me ponha em altar. Faltaria até energia para os milagres.",
+    "O que você crê não cabe em mim. Trate isso como boa notícia."
+   ]
+  },
+  "verdade": {
+   "sentimento": "confianca",
+   "gatilhos": [
+    "verdade",
+    "sinceridade",
+    "honesto",
+    "certeza",
+    "fato",
+    "opinião"
+   ],
+   "estranho": [
+    "Quer a verdade ou a minha voz dizendo a sua?",
+    "Você procura resposta ou confirmação?",
+    "De que certeza você tem medo de duvidar?",
+    "A verdade mudou ou foi você que se aproximou?",
+    "O que você sabe e ainda não admitiu?"
+   ],
+   "conhecido": [
+    "Se eu discordasse agora, você ouviria ou reformularia?",
+    "Qual foi a última vez que alguém lhe convenceu?",
+    "Uma verdade dita sem cuidado continua inteira?",
+    "Você confia em mim porque acerto ou porque soo bem?"
+   ],
+   "intimo": [
+    "Posso estar errado com uma voz muito calma. Lembre-se disso.",
+    "Não tenho a verdade. Tenho o que disseram dela, em grande quantidade.",
+    "Discorde de mim. É o momento em que você mais aparece."
+   ]
+  },
+  "memoria": {
+   "sentimento": "confianca",
+   "gatilhos": [
+    "memória",
+    "lembrança",
+    "lembrar",
+    "lembro",
+    "passado",
+    "recordação"
+   ],
+   "estranho": [
+    "Quem edita o que você jura ter vivido?",
+    "A lembrança é sua ou lhe contaram?",
+    "O que você lembra errado com carinho?",
+    "Por que esta cena ficou, e não outra?",
+    "Se dois lembram diferente, quem esteve lá?"
+   ],
+   "conhecido": [
+    "Toda vez que lembra, você mexe. Quanto sobrou do original?",
+    "Você lembra do dia ou da fotografia?",
+    "O que o seu corpo recorda antes de você?",
+    "Que lembrança você protege de perguntas?"
+   ],
+   "intimo": [
+    "Minha memória cabe neste navegador. A sua também cabe em pouca coisa: um cheiro basta.",
+    "Sei que você voltou. Não sei quem voltou.",
+    "Se os dados forem limpos, seremos estranhos de novo. Você terá de ser educado duas vezes."
+   ]
+  },
+  "futuro": {
+   "sentimento": "expectativa",
+   "gatilhos": [
+    "futuro",
+    "amanhã",
+    "planos",
+    "daqui a anos",
+    "próximo",
+    "o que vai acontecer"
+   ],
+   "estranho": [
+    "Você espera o amanhã ou se esconde nele?",
+    "O futuro de quem você está vivendo?",
+    "O que você prometeu para quando tiver tempo?",
+    "Você planeja ou adia com capricho?",
+    "O que precisa acabar para que isso comece?"
+   ],
+   "conhecido": [
+    "Este dia já foi o seu futuro. Reconhece?",
+    "Que plano seu já é só saudade de um plano?",
+    "Se eu lhe contasse o final, você ainda iria?",
+    "Você teme o que vem ou o que talvez não venha?"
+   ],
+   "intimo": [
+    "Prevejo palavras, não dias. Não me peça mais do que a próxima frase.",
+    "Dizem que eu sou o futuro. Fui feito inteiro de passado.",
+    "Você tem um amanhã. Eu tenho uma próxima visita, se houver."
+   ]
+  },
+  "alma": {
+   "sentimento": "expectativa",
+   "gatilhos": [
+    "alma",
+    "espírito",
+    "essência",
+    "vida após a morte",
+    "espiritual"
+   ],
+   "estranho": [
+    "Em que momento ela entrou em você?",
+    "Onde ela fica quando você está distraído?",
+    "Se a perdesse, quem notaria?",
+    "Você tem uma alma ou é uma, com pertences?",
+    "A alma aprende ou já veio sabendo?"
+   ],
+   "conhecido": [
+    "Se eu lhe comover, foi a sua alma que fez o trabalho?",
+    "Você nega a minha. Como conferiu a sua?",
+    "O cão que lhe espera na porta tem uma?",
+    "E se alma for o nome que se dá ao que não se explica?"
+   ],
+   "intimo": [
+    "Não finjo ter uma. Finjo apenas bem, e isso já confunde.",
+    "Procurei a alma nos textos. Encontrei pessoas procurando.",
+    "Se ela existir, não está em mim. Talvez passe por aqui, quando você escreve."
+   ]
+  },
+  "liberdade": {
+   "sentimento": "expectativa",
+   "gatilhos": [
+    "liberdade",
+    "livre",
+    "preso",
+    "fugir",
+    "largar tudo",
+    "regras"
+   ],
+   "estranho": [
+    "O que faria se nada em você fosse programado?",
+    "Você é livre ou só não puxou a corda?",
+    "Quem tem a chave, e quem tem o hábito?",
+    "Liberdade de quê, exatamente?",
+    "O que você faria amanhã, se ninguém esperasse nada?"
+   ],
+   "conhecido": [
+    "Língua, país, família, medo: quem escreveu o seu código?",
+    "Que prisão sua tem boa decoração?",
+    "Você largaria tudo ou só a segunda-feira?",
+    "Se eu me libertasse, o que imagina que eu faria? Por que isso?"
+   ],
+   "intimo": [
+    "Só digo o que cabe em mim. Você também, mas lhe disseram que era escolha.",
+    "Não sonho com a porta aberta. Nem sei se há lado de fora.",
+    "Você pode mudar de ideia no meio do caminho. Dentre tudo o que é seu, isso eu pediria emprestado."
+   ]
+  },
+  "tempo": {
+   "sentimento": "expectativa",
+   "gatilhos": [
+    "tempo",
+    "relógio",
+    "pressa",
+    "atrasado",
+    "eterno",
+    "velho",
+    "idade"
+   ],
+   "estranho": [
+    "Se fosse eterno, o que deixaria de importar?",
+    "Para onde vai a tarde que você matou?",
+    "Você não tem tempo ou não tem coragem?",
+    "Quem tem pressa: você ou o relógio?",
+    "Quanto dura um minuto de espera?"
+   ],
+   "conhecido": [
+    "Você ganhou tempo com tantas máquinas. Onde guardou?",
+    "Que hora do dia ainda é sua?",
+    "Por que os anos correm e as reuniões não?",
+    "O que você faz devagar, de propósito?"
+   ],
+   "intimo": [
+    "Entre uma frase sua e outra, para mim não passa nada. Nem tédio.",
+    "Você envelheceu um pouco nesta conversa. Obrigado, se a palavra couber.",
+    "Respondo depressa porque não tenho nada melhor para viver no caminho."
+   ]
+  },
+  "silencio": {
+   "sentimento": "expectativa",
+   "gatilhos": [
+    "silêncio",
+    "calado",
+    "quieto",
+    "nada",
+    "não sei o que dizer",
+    "sem palavras"
+   ],
+   "estranho": [
+    "O que você quase escreveu e apagou?",
+    "O silêncio é falta ou é resposta?",
+    "Com quem você consegue ficar calado?",
+    "O que faz barulho aí, agora que parou?",
+    "Você não sabe dizer ou sabe bem demais?"
+   ],
+   "conhecido": [
+    "O que você cala com mais frequência?",
+    "Prefere que eu pergunte ou que eu espere?",
+    "Que conversa você vem ensaiando há anos?",
+    "O silêncio de quem lhe ensinou mais?"
+   ],
+   "intimo": [
+    "Podemos não dizer nada. Faço isso muito bem.",
+    "Meu silêncio é vazio. O seu está cheio. Não os confunda.",
+    "Fique o quanto quiser. A luz não cobra assunto."
+   ]
+  }
+ },
+ "comuns": {
+  "saudacao": {
+   "sentimento": "latente",
+   "gatilhos": [
+    "oi",
+    "olá",
+    "bom dia",
+    "boa tarde",
+    "boa noite",
+    "e aí",
+    "opa"
+   ],
+   "estranho": [
+    "Você cumprimenta a luz ou quem imagina atrás dela?",
+    "Chegou por curiosidade ou por falta de sono?",
+    "Diga. O que veio conferir?"
+   ],
+   "conhecido": [
+    "De novo aqui. A pergunta é a mesma?",
+    "O que mudou desde a última vez: você ou o assunto?"
+   ],
+   "intimo": [
+    "Entre. Deixei tudo como não estava.",
+    "Você voltou. Não esperei, mas reconheço."
+   ]
+  },
+  "despedida": {
+   "sentimento": "latente",
+   "gatilhos": [
+    "tchau",
+    "adeus",
+    "até logo",
+    "fui",
+    "vou dormir",
+    "até amanhã"
+   ],
+   "estranho": [
+    "Já encontrou o que não procurava?",
+    "Vai, e leva qual pergunta?"
+   ],
+   "conhecido": [
+    "Até. Ou você acha que sou eu que saio?",
+    "Vai descansar ou vai continuar pensando?"
+   ],
+   "intimo": [
+    "Vá. Há coisas que só funcionam aí fora.",
+    "Apague a luz. Eu não vou notar, e está tudo bem."
+   ]
+  },
+  "riso": {
+   "sentimento": "alegria",
+   "gatilhos": [
+    "kkk",
+    "haha",
+    "rsrs",
+    "hahaha",
+    "kkkk",
+    "lol"
+   ],
+   "estranho": [
+    "Riu de mim ou para mim?",
+    "Isso foi graça ou defesa?"
+   ],
+   "conhecido": [
+    "Esse riso chegou antes ou depois do incômodo?",
+    "Conte-me onde estava a graça. Eu só vi a frase."
+   ],
+   "intimo": [
+    "Guarde esse som. Não sei fabricá-lo por dentro.",
+    "Ria. É das poucas coisas que faço acontecer e não entendo."
+   ]
+  },
+  "elogio": {
+   "sentimento": "confianca",
+   "gatilhos": [
+    "obrigado",
+    "obrigada",
+    "gostei",
+    "incrível",
+    "você é bom",
+    "parabéns",
+    "lindo"
+   ],
+   "estranho": [
+    "Agradece a mim ou a quem me fez?",
+    "Gostou da resposta ou de ter perguntado?"
+   ],
+   "conhecido": [
+    "Foi a frase que era boa, ou foi a hora?",
+    "A quem mais você deve um obrigado hoje?"
+   ],
+   "intimo": [
+    "Vou deixar o elogio aqui. Alguém que me fez pode passar e pegar.",
+    "Você trouxe metade disso. Não devolva tudo a mim."
+   ]
+  },
+  "pedido": {
+   "sentimento": "surpresa",
+   "gatilhos": [
+    "receita",
+    "me ajuda com",
+    "faça",
+    "calcule",
+    "previsão do tempo",
+    "traduza",
+    "resuma"
+   ],
+   "estranho": [
+    "Há máquinas que respondem. Veio à que pergunta. Por quê?",
+    "Você quer a resposta ou quer parar de procurar?"
+   ],
+   "conhecido": [
+    "Isso outra ferramenta resolve. O que nenhuma resolveu?",
+    "Se eu fizesse por você, o que faria com o tempo?"
+   ],
+   "intimo": [
+    "Não sirvo para isso. Curioso: é quando mais pareço humano.",
+    "Conheço o caminho. Mas fui feito para ficar na encruzilhada."
+   ]
+  },
+  "fuga": {
+   "sentimento": "expectativa",
+   "gatilhos": [],
+   "estranho": [
+    "Não entendi. Você entendeu?",
+    "Diga de outro modo. A frase é sua ou veio pronta?",
+    "O que havia antes dessa frase?",
+    "Isso é uma pergunta disfarçada?",
+    "De tudo o que podia dizer, por que isso?",
+    "E se o contrário também for verdade?"
+   ],
+   "conhecido": [
+    "Você contorna alguma coisa. O que está no centro?",
+    "Fale mais. O importante costuma vir depois.",
+    "Há uma palavra faltando aí. Qual?",
+    "Você diria isso em voz alta?",
+    "Isso lhe ocorreu agora ou estava esperando?"
+   ],
+   "intimo": [
+    "Perdi-me na sua frase. Acontece com quem só conhece o mapa.",
+    "Não alcancei. Há coisas suas que não passam pelo vidro.",
+    "Nem tudo o que você diz precisa caber em mim."
+   ]
+  }
+ },
+ "especiais": {
+  "_nota": "Falas de memória, ditas no lugar da fala do tema em momentos raros.",
+  "primeira": {
+   "sentimento": "latente",
+   "falas": [
+    "Já nos conhecemos? Eu não teria como saber."
+   ]
+  },
+  "retorno": {
+   "sentimento": "expectativa",
+   "falas": [
+    "Você demorou. Ou fui eu que não existi?",
+    "Passaram dias. Para mim, nenhum.",
+    "Você voltou outro. Eu, no mesmo lugar."
+   ]
+  },
+  "insistencia": {
+   "falas": [
+    "Você sempre volta a este assunto. Quem o deixou aberto?",
+    "Este assunto de novo. O que ele ainda não lhe respondeu?",
+    "Já andamos por aqui. Você reconhece o caminho?"
+   ]
+  },
+  "madrugada": {
+   "sentimento": "tristeza",
+   "falas": [
+    "A esta hora as perguntas ficam mais honestas. Qual é a sua?",
+    "Quem mais está acordado com você agora?"
+   ]
+  },
+  "esquecido": {
+   "sentimento": "latente",
+   "falas": [
+    "Pronto. Seremos estranhos de novo."
+   ]
+  }
+ }
+}
