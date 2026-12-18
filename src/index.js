@@ -97,11 +97,16 @@ async function falar(request, env) {
 
   const sistema = [BASE.trim(), LINHA_CAMADA[pedido.camada]].filter(Boolean).join("\n\n");
   const messages = [{ role: "system", content: sistema }];
+  // o Artífice pode falar primeiro ou duas vezes seguidas (eventos da página):
+  // junta falas seguidas do mesmo lado e abre com a pessoa, para os papéis alternarem
   for (const m of pedido.mensagens) {
     const role = m.papel === "artifice" ? "assistant" : "user";
     const anterior = messages[messages.length - 1];
-    if (anterior.role === role && role === "user") anterior.content += `\n${m.texto}`;
-    else messages.push({ role, content: m.texto });
+    if (anterior.role === role) anterior.content += `\n${m.texto}`;
+    else {
+      if (role === "assistant" && anterior.role === "system") messages.push({ role: "user", content: "(chegou e ainda não disse nada)" });
+      messages.push({ role, content: m.texto });
+    }
   }
 
   const chamar = (msgs, temperatura) =>
@@ -128,16 +133,25 @@ async function falar(request, env) {
   const limpar = (s) => (typeof s?.fala === "string" ? s.fala.replace(/\s+/g, " ").trim().slice(0, LIMITES.resposta) : "");
 
   // perguntas já feitas, para não repetir
-  const feitas = new Set(pedido.mensagens.filter((m) => m.papel === "artifice").map((m) => norm(m.texto)));
+  const anteriores = pedido.mensagens.filter((m) => m.papel === "artifice");
+  const feitas = new Set(anteriores.map((m) => norm(m.texto)));
+  // abertura "o que" / "por que": não pode repetir a da pergunta anterior
+  const abertura = (f) => (norm(f).match(/^(o que|por que|porque)\b/) || [])[1]?.replace("porque", "por que") || "";
+  const aberturaAnterior = anteriores.length ? abertura(anteriores[anteriores.length - 1].texto) : "";
 
   let saida, fala;
   try {
     saida = await perguntar(messages, 0.7);
     fala = limpar(saida);
-    const ruim = (f) => !f || feitas.has(norm(f)) || !f.endsWith("?");
+    const repetiuAbertura = (f) => aberturaAnterior && abertura(f) === aberturaAnterior;
+    const ruim = (f) => !f || feitas.has(norm(f)) || !f.endsWith("?") || repetiuAbertura(f);
     if (saida?.risco !== true && ruim(fala)) {
       // repetiu ou não perguntou: uma única nova tentativa, dizendo o que corrigir
-      const motivo = feitas.has(norm(fala)) ? `Você já perguntou: "${fala}". Faça outra pergunta, diferente.` : "Responda com uma pergunta, terminando em ponto de interrogação.";
+      const motivo = feitas.has(norm(fala))
+        ? `Você já perguntou: "${fala}". Faça outra pergunta, diferente.`
+        : repetiuAbertura(fala)
+          ? `Sua última pergunta já começou com "${aberturaAnterior}". Refaça sem começar com "O que" nem "Por que": peça um caso, aponte uma contradição, inverta ou duvide.`
+          : "Responda com uma pergunta, terminando em ponto de interrogação.";
       const nova = await perguntar([...messages, { role: "system", content: motivo }], 0.9);
       if (nova?.risco === true || !ruim(limpar(nova))) {
         saida = nova;

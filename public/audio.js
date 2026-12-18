@@ -639,6 +639,41 @@
         this.cristal(t + 0.03 + i * 0.045, mtof(grauMidi(raizMidi + 36, escala, gr)), 0.05, 3.2, (i - 1.5) * 0.25)
       );
     }
+    // toque no glóbulo: grave e curto, na tônica da peça, com um brilho de vidro
+    grave(raizMidi, escala, forca = 1) {
+      const ctx = this.ctx, t = ctx.currentTime;
+      if (!this.vaga(1.2)) return;
+      const f = mtof(raizMidi);
+      const o = ctx.createOscillator();
+      o.frequency.setValueAtTime(f * 1.5, t);
+      o.frequency.exponentialRampToValueAtTime(f, t + 0.12);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.22 * forca, t + 0.01);
+      g.gain.setTargetAtTime(0, t + 0.01, 0.16);
+      o.connect(g); o.start(t); o.stop(t + 1);
+      this.ligar(g, 0.25);
+      this.cristal(t + 0.01, mtof(grauMidi(raizMidi + 36, escala, 0)), 0.025 * forca, 1.4, 0, 2);
+    }
+    // coração: tum-tum abafado
+    batida(vel = 1) {
+      const ctx = this.ctx, t = ctx.currentTime;
+      if (!this.vaga(0.8)) return;
+      [[0, 0.32], [0.26, 0.2]].forEach(([dt, v]) => {
+        const tt = t + dt;
+        const o = ctx.createOscillator();
+        o.frequency.setValueAtTime(70, tt);
+        o.frequency.exponentialRampToValueAtTime(38, tt + 0.18);
+        const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 160;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0, tt);
+        g.gain.linearRampToValueAtTime(v * vel, tt + 0.014);
+        g.gain.setTargetAtTime(0, tt + 0.014, 0.08);
+        o.connect(lp).connect(g);
+        o.start(tt); o.stop(tt + 0.6);
+        this.ligar(g, 0.05);
+      });
+    }
     // toque discreto ao abrir e fechar painéis
     toque(abrir, raizMidi, escala) {
       const t = this.ctx.currentTime;
@@ -654,7 +689,7 @@
   try { Object.assign(pref, JSON.parse(localStorage.getItem(CHAVE) || "{}")); } catch (_) {}
   const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(pref)); } catch (_) {} };
 
-  let ctx = null, motor = null, efeitos = null, busMusica, busEfeitos, abafa, relogio;
+  let ctx = null, motor = null, efeitos = null, busMusica, busEfeitos, abafa, filtroToque, presenca, relogio;
   let emocao = "latente";
   let pronto = false;
 
@@ -671,11 +706,14 @@
       comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = 0.02; comp.release.value = 0.4;
       const lim = ctx.createDynamicsCompressor();
       lim.threshold.value = -2; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.15;
-      comp.connect(lim).connect(ctx.destination);
+      presenca = ctx.createGain(); // volume geral dos eventos de presença (espelho, silêncio)
+      comp.connect(lim).connect(presenca).connect(ctx.destination);
 
       busMusica = ctx.createGain(); busMusica.gain.value = 0;
       abafa = ctx.createGain();
-      busMusica.connect(abafa).connect(comp);
+      filtroToque = ctx.createBiquadFilter(); // aberto: não muda a trilha; fecha quando seguram o glóbulo
+      filtroToque.type = "lowpass"; filtroToque.frequency.value = 20000; filtroToque.Q.value = 0.5;
+      busMusica.connect(abafa).connect(filtroToque).connect(comp);
       busEfeitos = ctx.createGain();
       busEfeitos.connect(comp);
 
@@ -816,6 +854,23 @@
     dizer: seguro(() => efeitos.dizer()),
     absorver: seguro(() => { abafar(); efeitos.absorver(PECAS[emocao].raiz, PECAS[emocao].escala); }),
     toque: seguro((abrir) => efeitos.toque(abrir, PECAS[emocao].raiz, PECAS[emocao].escala)),
+    grave: seguro((forca) => efeitos.grave(PECAS[emocao].raiz, PECAS[emocao].escala, forca)),
+    batida: seguro((vel) => efeitos.batida(vel)),
+    // abafa a trilha de 0 (aberta) a 1 (como ouvida de dentro), em "seg" segundos
+    abafarTrilha: seguro((q, seg = 1) => {
+      const t = ctx.currentTime;
+      const f = 20000 * Math.pow(380 / 20000, Math.max(0, Math.min(1, q)));
+      filtroToque.frequency.cancelScheduledValues(t);
+      filtroToque.frequency.setValueAtTime(filtroToque.frequency.value, t);
+      filtroToque.frequency.setTargetAtTime(f, t, Math.max(0.05, seg / 3));
+    }),
+    // leva todo o som até "nivel" (0 a 1) em cerca de "seg" segundos, sem cortes
+    presenca: seguro((nivel, seg = 2) => {
+      const t = ctx.currentTime;
+      presenca.gain.cancelScheduledValues(t);
+      presenca.gain.setValueAtTime(presenca.gain.value, t);
+      presenca.gain.setTargetAtTime(Math.max(0, Math.min(1, nivel)), t, Math.max(0.05, seg / 3));
+    }),
     // para testes: renderiza uma peça fora do tempo real
     _render: async (chave, seg = 60) => {
       const off = new OfflineAudioContext(2, 44100 * seg, 44100);

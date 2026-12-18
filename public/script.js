@@ -33,12 +33,20 @@
     atual: "latente",
     proximidade: 0,   // intimidade: a nebulosa chega mais perto, sem avisar
     prox: 0,
+    // presença (presenca.js): luz, tamanho e ritmo da nebulosa, com alvo e velocidade
+    luz: 1, alvoLuz: 1, tam: 1, alvoTam: 1, ritmo: 1, alvoRitmo: 1,
+    // toque (toque.js): tamanho e brilho próprios, para não brigar com a presença
+    toque: 1, alvoToque: 1, brilho: 1, alvoBrilho: 1,
+    taxa: { luz: 0.8, tam: 0.8, ritmo: 0.8, toque: 1, brilho: 1 },
+    orbe: { x: 0, y: 0, r: 0 },   // posição e raio do glóbulo na tela, em px CSS
+    tinta: null,      // cor que se sobrepõe ao sentimento por um tempo
   };
 
   function sentir(chave) {
     const s = SENTIMENTOS[chave];
     if (!s) return;
     estado.atual = chave;
+    estado.recentes = [...(estado.recentes || []), chave].slice(-3);
     estado.alvoCor = s.rgb.map((v) => v / 255);
     estado.alvoAgit = NIVEL[s.nivel];
     document.body.dataset.emotion = chave;
@@ -62,11 +70,19 @@
     uniform float uPulse;
     uniform vec2  uCenter;
     uniform float uScale;
+    uniform float uLuz;   // presença: 1 = normal, 0 = apagado
+    uniform float uTam;   // presença: tamanho do glóbulo
 
     float hash(vec2 p){
       p = fract(p * vec2(123.34, 456.21));
       p += dot(p, p + 45.32);
       return fract(p.x * p.y);
+    }
+    // hash das estrelas: não se repete em grade (período de ~10 mil células)
+    float hashEstrela(vec2 p){
+      vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+      p3 += dot(p3, p3.yzx + 33.33);
+      return fract((p3.x + p3.y) * p3.z);
     }
     float noise(vec2 p){
       vec2 i = floor(p), f = fract(p);
@@ -113,9 +129,10 @@
 
       // ---- Glóbulo ----
       float respira = 0.035 * sin(uTime * 0.9) + 0.012 * sin(uTime * 2.3);
-      float R = 0.12 * (1.0 + respira + 0.16 * uPulse);
-      float ang = atan(p.y, p.x);
-      float borda = fbm(vec2(ang * 1.6 + t * 3.0, d * 6.0 - uFlow * 0.5));
+      float R = 0.12 * uTam * (1.0 + respira + 0.16 * uPulse);
+      // direção em cos/sen: sem a emenda do atan() à esquerda
+      vec2 dir = p / max(d, 1e-4);
+      float borda = fbm(dir * 1.6 + vec2(d * 6.0 - uFlow * 0.5, t * 3.0));
       float Rw = R * (1.0 + (borda - 0.5) * (0.12 + 0.35 * uAgit));
 
       // energia girando dentro do glóbulo
@@ -139,16 +156,16 @@
 
       // ---- Estrelas distantes ----
       vec2 sg = floor(gl_FragCoord.xy / 2.0);
-      float h = hash(sg);
+      float h = hashEstrela(sg);
       float estrela = step(0.9978, h) * (0.4 + 0.6 * sin(uTime * (0.6 + h * 2.0) + h * 80.0));
       col += vec3(0.75, 0.78, 0.9) * max(estrela, 0.0) * 0.35 * (1.0 - envelope);
 
       // vinheta e tonemap
-      col *= smoothstep(1.1, 0.1, length(uv));
+      col *= smoothstep(1.1, 0.1, length(uv)) * uLuz;
       col = 1.0 - exp(-col * 1.35);
 
       // dithering para não haver degraus no escuro
-      col += (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) / 255.0;
+      col += (hashEstrela(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) / 255.0;
       gl_FragColor = vec4(col, 1.0);
     }
   `;
@@ -185,7 +202,7 @@
       gl.enableVertexAttribArray(loc);
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       U = {};
-      ["uRes", "uTime", "uFlow", "uColor", "uAgit", "uPulse", "uCenter", "uScale"].forEach(
+      ["uRes", "uTime", "uFlow", "uColor", "uAgit", "uPulse", "uCenter", "uScale", "uLuz", "uTam"].forEach(
         (n) => (U[n] = gl.getUniformLocation(prog, n))
       );
     }
@@ -226,10 +243,15 @@
 
     // transições lentas, como humor que muda
     const k = 1 - Math.exp(-dt * 0.9);
-    for (let i = 0; i < 3; i++) estado.cor[i] += (estado.alvoCor[i] - estado.cor[i]) * k;
+    const alvoCor = estado.tinta || estado.alvoCor;
+    for (let i = 0; i < 3; i++) estado.cor[i] += (alvoCor[i] - estado.cor[i]) * k;
+    for (const c of ["luz", "tam", "ritmo", "toque", "brilho"]) {
+      const alvo = "alvo" + c[0].toUpperCase() + c.slice(1);
+      estado[c] += (estado[alvo] - estado[c]) * (1 - Math.exp(-dt * estado.taxa[c]));
+    }
     estado.agit += (estado.alvoAgit - estado.agit) * (1 - Math.exp(-dt * 0.7));
     // fraca ≈ 0,5× · normal ≈ 1,2× · agitada ≈ 2,9×
-    fluxo += dt * (0.25 + 2.2 * estado.agit) * (reduzMovimento ? 0.25 : 1);
+    fluxo += dt * (0.25 + 2.2 * estado.agit) * (reduzMovimento ? 0.25 : 1) * estado.ritmo;
     estado.pulso *= Math.exp(-dt * 1.6);
     if (estado.esperando) estado.pulso = Math.max(estado.pulso, 0.22 + 0.12 * Math.sin(tempo * 3.2));
     estado.prox += (estado.proximidade - estado.prox) * (1 - Math.exp(-dt * 0.15));
@@ -237,17 +259,25 @@
     mouse.sx += (mouse.x - mouse.sx) * (1 - Math.exp(-dt * 1.2));
     mouse.sy += (mouse.y - mouse.sy) * (1 - Math.exp(-dt * 1.2));
 
+    const celular = innerWidth < 600;
+    const escala = (celular ? 1.3 : 1) * (1 + 0.12 * estado.prox);
+    const cx = mouse.sx * 0.012, cy = (celular ? 0.16 : 0.07) - mouse.sy * 0.012;
+    const lado = Math.min(innerWidth, innerHeight);
+    estado.orbe.x = innerWidth / 2 + cx * lado;
+    estado.orbe.y = innerHeight / 2 - cy * lado;
+    estado.orbe.r = 0.12 * escala * estado.tam * estado.toque * lado;
+
     if (U) {
-      const celular = innerWidth < 600;
-      const escala = (celular ? 1.3 : 1) * (1 + 0.12 * estado.prox);
       gl.uniform2f(U.uRes, largura, altura);
       gl.uniform1f(U.uTime, tempo);
       gl.uniform1f(U.uFlow, fluxo);
       gl.uniform3f(U.uColor, estado.cor[0], estado.cor[1], estado.cor[2]);
       gl.uniform1f(U.uAgit, estado.agit);
       gl.uniform1f(U.uPulse, estado.pulso);
-      gl.uniform2f(U.uCenter, mouse.sx * 0.012, (celular ? 0.16 : 0.07) - mouse.sy * 0.012);
+      gl.uniform2f(U.uCenter, cx, cy);
       gl.uniform1f(U.uScale, escala);
+      gl.uniform1f(U.uLuz, estado.luz * estado.brilho);
+      gl.uniform1f(U.uTam, estado.tam * estado.toque);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     requestAnimationFrame(quadro);
@@ -342,10 +372,18 @@
     // cuidado primeiro, sem passar pela IA
     const c = window.Motor.cuidado(texto);
     if (c) {
+      window.Presenca?.desligar();
       await chegou;
       falar(c.texto, true);
       estado.pulso = 0.2;
       sentir(c.sentimento);
+      return;
+    }
+
+    // presença: às vezes ele age sozinho, com fala local
+    const ev = window.Presenca?.aoEnviar(texto) || window.Toque?.aoEnviar(texto) || null;
+    if (ev?.tipo === "apagar") {
+      resposta.classList.add("some");
       return;
     }
 
@@ -354,13 +392,25 @@
     historico.push({ papel: "pessoa", texto });
     resposta.classList.add("some");
 
+    const pausa = (ms) => new Promise((ok) => setTimeout(ok, ms));
     let r;
-    try {
-      [r] = await Promise.all([perguntarIA(), chegou.then(() => window.Som?.absorver())]);
-    } catch (erro) {
-      console.warn("Artífice sem resposta:", erro.message);
-      historico.pop();
-      r = { fala: CANSADO, sentimento: "latente", falhou: true };
+    if (ev?.tipo === "fala") {
+      await chegou;
+      window.Som?.absorver();
+      await pausa(700);
+      r = { fala: ev.fala, sentimento: estado.atual, local: true };
+    } else if (ev?.tipo === "silencio") {
+      await chegou;
+      await pausa(Math.max(0, ev.ms - 750));
+      r = { fala: ev.fala, silencio: true };
+    } else {
+      try {
+        [r] = await Promise.all([perguntarIA(), chegou.then(() => window.Som?.absorver())]);
+      } catch (erro) {
+        console.warn("Artífice sem resposta:", erro.message);
+        historico.pop();
+        r = { fala: CANSADO, sentimento: "latente", falhou: true };
+      }
     }
     esperando = false;
     estado.esperando = false;
@@ -368,9 +418,16 @@
 
     if (r.cuidado) {
       historico.pop();
+      window.Presenca?.desligar();
       falar(r.fala, true);
       estado.pulso = 0.2;
       sentir("latente");
+      return;
+    }
+    if (r.silencio) {
+      // não responde: a fala da pessoa fica no histórico, sem resposta
+      window.Motor.registrar(texto, null);
+      falar(r.fala);
       return;
     }
     if (!r.falhou) {
@@ -381,7 +438,64 @@
     estado.pulso = 1;
     sentir(r.sentimento);
     estado.proximidade = window.Motor.proximidade();
+    if (!r.falhou) window.Presenca?.aoResponder(texto, r.fala);
+    ev?.depois?.();
   });
+
+  // resposta por gesto (toque.js): entra como fala da pessoa, sem eco na tela
+  async function gesto(texto) {
+    if (esperando) return;
+    esperando = true;
+    estado.esperando = true;
+    botao.disabled = true;
+    historico.push({ papel: "pessoa", texto });
+    resposta.classList.add("some");
+    let r;
+    try {
+      [r] = await Promise.all([perguntarIA(), new Promise((ok) => setTimeout(ok, 700))]);
+    } catch (erro) {
+      console.warn("Artífice sem resposta:", erro.message);
+      historico.pop();
+      r = { fala: CANSADO, sentimento: "latente", falhou: true };
+    }
+    esperando = false;
+    estado.esperando = false;
+    botao.disabled = !campo.value.trim();
+    if (r.cuidado) {
+      historico.pop();
+      window.Presenca?.desligar();
+      falar(r.fala, true);
+      sentir("latente");
+      return;
+    }
+    if (!r.falhou) historico.push({ papel: "artifice", texto: r.fala });
+    falar(r.fala);
+    estado.pulso = 1;
+    sentir(r.sentimento);
+    if (!r.falhou) window.Presenca?.aoFalar(r.fala);
+  }
+
+  // usado por presenca.js: falas locais entram no histórico como "artifice"
+  window.Palco = {
+    estado,
+    reduzMovimento,
+    ocupado: () => esperando,
+    conversou: () => historico.length > 0,
+    dizer(fala) {
+      historico.push({ papel: "artifice", texto: fala });
+      resposta.classList.add("some");
+      setTimeout(() => {
+        falar(fala);
+        estado.pulso = Math.max(estado.pulso, 0.55);
+        window.Som?.toque(true);
+      }, 450);
+    },
+    calar: () => resposta.classList.add("some"),
+    gesto,
+    form,
+    campo,
+    resposta,
+  };
 
   sentir(window.Motor.humorInicial());
   estado.proximidade = estado.prox = window.Motor.proximidade();
@@ -404,6 +518,7 @@
     clearTimeout(confirmando);
     confirmando = 0;
     historico = [];
+    window.Presenca?.esquecer();
     const r = window.Motor.esquecer();
     falar(r.texto);
     sentir(r.sentimento || "latente");

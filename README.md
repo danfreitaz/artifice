@@ -9,12 +9,14 @@ Um glóbulo de energia numa nebulosa, que muda de cor com o que sente e responde
 - `public/audio.js`: trilha gerada no navegador (Web Audio), uma peça por sentimento.
 - `public/falas.json`: banco de falas (temas, gatilhos, camadas estranho / conhecido / íntimo, cuidado).
 - `public/falas.js`: checagem de cuidado, intimidade e humor. Guarda no navegador só temas, humor e intimidade, nunca o texto digitado.
+- `public/presenca.js`: comportamento próprio do Artífice (reage quando a pessoa apaga, demora, sai da aba, xinga), com falas locais que não gastam a IA. Tempos, chances e falas ficam no objeto `AJUSTES`, no topo. No ambiente local, abra `/?teste` para disparar cada evento.
+- `public/toque.js`: o glóbulo reage ao toque (tocar, segurar) e às vezes faz uma pergunta que se responde segurando. Ajustes no topo; no `/?teste` local há botões para cada um.
 - `src/index.js`: Worker com `POST /api/falar`. Manda as últimas 12 falas à IA da Cloudflare (Workers AI, modelo Gemma 4 26B A4B) e devolve `{ fala, sentimento }`.
 - `src/personagem.txt`: o prompt do Artífice. Edite este arquivo para mudar o jeito dele falar.
 
 ## Privacidade
 
-O que a pessoa digita é enviado à IA da Cloudflare para gerar a pergunta, mas **o site não guarda esse texto**: não há banco de dados nem registro das conversas. O histórico vive só na memória da aba e some ao fechar ou ao clicar em "esquecer-me". No navegador ficam apenas temas, humor e intimidade. A página avisa: "o que você diz é lido por uma IA".
+O que a pessoa digita é enviado à IA da Cloudflare para gerar a pergunta, mas **o site não guarda esse texto**: não há banco de dados nem registro das conversas. O histórico vive só na memória da aba e some ao fechar ou ao clicar em "esquecer-me". No navegador ficam apenas temas, humor, intimidade e a contagem de algumas expressões (só os números). A página avisa: "o que você diz é lido por uma IA".
 
 Sem login.
 
